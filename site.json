@@ -1,8 +1,15 @@
 {
   "name": "Tan",
+  "fullName": "Phan Thanh Tân",
   "role": "Game Developer",
   "about": "I build reusable game logic for mobile, mostly puzzle games, and I like putting computer vision inside games. Say hi if you'd like to make something together.",
+  "email": "phanthanhtan.work@gmail.com",
+  "phone": "0346073314",
   "links": [
+    [
+      "Facebook",
+      "https://www.facebook.com/tana.tana.1403/"
+    ],
     [
       "LinkedIn",
       "https://www.linkedin.com/in/tana-tana/"
@@ -12,6 +19,5 @@
       "https://github.com/Tana-Tana"
     ]
   ],
-  "email": "",
   "repo": "Tana-Tana/golden-yard-portfolio"
 }
