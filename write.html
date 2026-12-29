@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="The owner's writing desk for a 3D game portfolio, in Vietnamese. It has forms to write a blog post in Markdown with a live preview, add a game, or edit the contact card, then hands the finished file to GitHub to save. A simple static-site editor or CMS.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--ink:#3a1f4d;--cream:#fff8ea;--c:#3560b4;--h:"Baloo 2","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -54,7 +54,7 @@ small{display:block;font-size:16px;margin-top:3px}
 <p class="say" id="say" role="status"></p>
 </main>
 <script type="module">
-import { md, esc, post } from './data-13.js';
+import { md, esc, post } from './data-24.js';
 const $ = i => document.getElementById(i), site = await fetch('./site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ links: [] })), repo = site.repo || '', GH = `https://github.com/${repo}`;
 const F = ['title', 'date', 'body', 'g-name', 'g-genre', 'g-text', 'g-how', 'g-url', 'g-file', 'g-no']; let d = {}; try { d = JSON.parse(localStorage.getItem('desk')) || {}; } catch { }
 const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; for (const f of F) if (d[f]) $(f).value = d[f]; if (!$('date').value) $('date').value = today;

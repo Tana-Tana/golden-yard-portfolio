@@ -19,12 +19,14 @@ export function md(src) {
 }
 /* 2026-12-29-my-first-post.md: the date and address come from the file name, the title from the first "# " line */
 export function post(file, text) { const m = file.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/), t = text.match(/^#\s+(.+)$/m); const body = t ? text.replace(t[0], '') : text; const plain = body.replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#>*`]/g, '').trim(); return { file, date: m?.[1] || '', slug: (m?.[2] || file.replace(/\.md$/, '')).toLowerCase(), title: t?.[1].trim() || 'Untitled', short: (plain.split(/\n\s*\n/)[0] || '').replace(/\s+/g, ' ').slice(0, 170), body }; }
-const get = async (u, kind) => { try { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? await r[kind]() : null; } catch { return null; } };
+const get = async (u, kind, ms = 6000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { cache: 'no-cache', signal: c.signal }); return r.ok ? await r[kind]() : null; } catch { return null; } finally { clearTimeout(t); } };
 /* File names in a folder. On the live site GitHub is asked, so a new file shows up without editing any index. */
 async function names(dir, ext, repo) {
   const own = (await get(`./${dir}/index.json`, 'json')) || []; let live = [];
-  if (repo && location.protocol === 'https:' && !/claude/.test(location.hostname)) { const key = `yard-${dir}`; try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < 3e5) live = c.v; } catch { }
-    if (!live.length) { const r = await get(`https://api.github.com/repos/${repo}/contents/${dir}`, 'json'); if (Array.isArray(r)) { live = r.map(f => f.name); try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: live })); } catch { } } } }
+  if (repo && location.protocol === 'https:' && !/claude/.test(location.hostname)) { const key = `yard-${dir}`; let old = null; try { old = JSON.parse(localStorage.getItem(key)); } catch { }
+    const ask = async ms => { const r = await get(`https://api.github.com/repos/${repo}/contents/${dir}`, 'json', ms); if (!Array.isArray(r)) return null; const v = r.map(f => f.name); try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v; };
+    /* a list from an earlier visit is used right away and refreshed behind the scenes; only the very first visit waits, and not for long */
+    if (Array.isArray(old?.v) && Date.now() - old.t < 6048e5) { live = old.v; if (Date.now() - old.t > 6e4) { const fresh = await Promise.race([ask(8000), new Promise(r => setTimeout(r, 700))]); if (fresh) live = fresh; } } else live = (await ask(1800)) || []; }
   return [...new Set([...own, ...live])].filter(n => typeof n === 'string' && /^[\w.-]+$/.test(n) && n.endsWith(ext) && n !== 'index.json');
 }
 export async function load() {
