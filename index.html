@@ -19,7 +19,7 @@ button:hover,.btn:hover{transform:translateY(-3px)}button:active,.btn:active{tra
 .hot{background:var(--gold);box-shadow:0 6px 18px #b9770040}
 h1{font:700 clamp(46px,8vw,86px)/.95 var(--h);margin:0;color:#fff;-webkit-text-stroke:12px #6b4a3a;paint-order:stroke fill;letter-spacing:.5px}
 #title{position:fixed;inset:auto 0 0;padding:0 max(24px,5vw) max(30px,6vh);pointer-events:none}
-#title p{max-width:440px;margin:16px 0 18px;background:var(--cream);border-radius:22px;padding:12px 18px}
+#title p{width:fit-content;max-width:min(400px,100%);text-wrap:balance;margin:16px 0 18px;background:var(--cream);border-radius:22px;padding:12px 18px}
 #title button{pointer-events:auto;min-height:64px;font-size:25px;padding:0 38px}
 kbd{font:700 15px/1 var(--h);background:#fff;color:var(--ink);border-radius:8px;padding:6px 9px;box-shadow:0 3px 0 #3a1f4d38;display:inline-block}
 #hud{position:fixed;top:14px;left:14px;right:14px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;pointer-events:none}
@@ -56,7 +56,7 @@ kbd{font:700 15px/1 var(--h);background:#fff;color:var(--ink);border-radius:8px;
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="3D playground. W A S D or arrow keys to run, Space to jump, Shift to sprint, E to open a kennel, drag to turn the camera."></canvas>
-<div id="title" hidden><h1><span id="hello">Tân's</span><br>golden yard</h1><p>Take the pup for a walk. Follow the stepping stones to my games, my blog and my contact card.</p><button class="hot" id="play">Let's go!</button></div>
+<div id="title" hidden><h1><span id="hello">Tân's</span><br>golden yard</h1><p>Woof! I'm your guide today. Games, stories, belly rubs: this way!</p><button class="hot" id="play">Let's go!</button></div>
 <div id="marks" aria-hidden="true"></div>
 <div id="hud" class="run" hidden><button id="ask" aria-label="Controls" aria-expanded="false" aria-controls="help">?</button><nav id="nav" aria-label="Jump to a zone"></nav><div id="btns"><button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path class="w" d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></div>
 <canvas id="map" class="run" width="400" height="400" hidden role="img" aria-label="Map of the meadow: Games to the north, Blog to the west, Contact to the east, Playground to the south"></canvas><div id="toast" role="status"></div>
