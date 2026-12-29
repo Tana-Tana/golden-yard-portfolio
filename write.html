@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="The owner's writing desk for a 3D game portfolio, in Vietnamese. It has forms to write a blog post in Markdown with a live preview, add a game, or edit the contact card, then hands the finished file to GitHub to save. A simple static-site editor or CMS.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--ink:#3a1f4d;--cream:#fff8ea;--c:#3560b4;--h:"Baloo 2","Segoe UI",sans-serif}
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(./lib/fredoka.woff2) format('woff2')}@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(./lib/fredoka-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+:root{--ink:#3a1f4d;--cream:#fff8ea;--c:#3560b4;--h:"Fredoka","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{color-scheme:light;margin:0;background:var(--cream);color:var(--ink);font:500 18px/1.5 var(--h)}
 header{background:var(--c);color:#fff;padding:22px max(18px,calc(50vw - 590px)) 0}
@@ -51,10 +51,10 @@ small{display:block;font-size:16px;margin-top:3px}
  <label for="m-name">Tên</label><input id="m-name" autocomplete="off"><label for="m-role">Nghề nghiệp</label><input id="m-role" autocomplete="off"><label for="m-about">Giới thiệu</label><textarea id="m-about"></textarea></div><div>
  <label for="m-email">Email công khai (bỏ trống nếu không muốn hiện)</label><input id="m-email" type="email" autocomplete="off"><label for="m-links">Link, mỗi dòng: tên: địa chỉ</label><textarea id="m-links"></textarea>
  <div class="row"><button class="go" data-pub="me">Chép và mở GitHub</button></div><small>GitHub mở file site.json: chọn hết nội dung cũ, dán bản mới vào, rồi bấm Commit changes.</small></div></section>
-<p class="say" id="say" role="status"></p>
+<p class="say" id="say" role="status"></p><div class="say" id="step2" hidden></div>
 </main>
 <script type="module">
-import { md, esc, post } from './data-24.js';
+import { md, esc, post } from './data-26.js';
 const $ = i => document.getElementById(i), site = await fetch('./site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ links: [] })), repo = site.repo || '', GH = `https://github.com/${repo}`;
 const F = ['title', 'date', 'body', 'g-name', 'g-genre', 'g-text', 'g-how', 'g-url', 'g-file', 'g-no']; let d = {}; try { d = JSON.parse(localStorage.getItem('desk')) || {}; } catch { }
 const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; for (const f of F) if (d[f]) $(f).value = d[f]; if (!$('date').value) $('date').value = today;
@@ -68,9 +68,12 @@ document.querySelector('nav').onclick = e => { const b = e.target.closest('butto
 const make = { post() { const t = $('title').value.trim(), b = $('body').value.trim(); if (!t || !b) throw 'Bài cần có tiêu đề và nội dung.'; return { path: `blog/${$('date').value || today}-${slug(t) || 'bai-viet'}.md`, text: `# ${t}\n\n${b}\n` }; },
   game() { const n = $('g-name').value.trim(), u = $('g-url').value.trim(), f = $('g-file').value.trim().replace(/^games\//, ''); if (!n) throw 'Game cần có tên.'; if (u && !/^https:\/\//.test(u)) throw 'Link cần bắt đầu bằng https://'; if (f && !/^[\w][\w.-]*\.html$/.test(f)) throw 'Tên file chỉ gồm chữ không dấu, số, gạch nối và đuôi .html'; return { path: `games/${String($('g-no').value || 1).padStart(2, '0')}-${slug(n) || 'game'}.json`, text: JSON.stringify({ name: n, genre: $('g-genre').value.trim(), text: $('g-text').value.trim(), how: lines($('g-how').value), url: u, file: f ? 'games/' + f : '' }, null, 2) + '\n' }; },
   me() { const links = lines($('m-links').value).map(l => { const m = l.match(/^([^:]+):\s*(https:\/\/\S+)$/); if (!m) throw `Dòng này cần dạng "tên: https://...": ${l}`; return [m[1].trim(), m[2]]; }); return { path: 'site.json', edit: 1, text: JSON.stringify({ name: $('m-name').value.trim(), role: $('m-role').value.trim(), about: $('m-about').value.trim(), links, email: $('m-email').value.trim(), repo }, null, 2) + '\n' }; } };
+/* the yard only shows files named in index.json, so a new post or game needs its name added there */
+async function step2(path) { const [dir, file] = path.split('/'), old = await fetch(`./${dir}/index.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => []), text = JSON.stringify([...new Set([...old, file])].sort(), null, 2) + '\n', box = $('step2'); box.hidden = false; box.innerHTML = `<b>Bước 2:</b> thêm tên file vào danh sách để sân chơi hiện nó. Bấm nút dưới, chọn hết nội dung cũ trong GitHub, dán bản mới rồi bấm <b>Commit changes</b>.<div class="row"><button class="go">Chép danh sách và mở GitHub</button></div>`; box.querySelector('button').onclick = () => { copy(text); const w = window.open(`${GH}/edit/main/${dir}/index.json`, '_blank'); if (w) w.opener = null; }; }
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 document.querySelector('main').addEventListener('click', async e => { const b = e.target.closest('[data-pub],[data-copy]'); if (!b) return; let f; try { f = make[b.dataset.pub || b.dataset.copy](); } catch (m) { $('say').textContent = m; return; }
   if (b.dataset.copy) { $('say').textContent = await copy(f.text) ? `Đã chép. Tên file: ${f.path}` : 'Trình duyệt không cho chép. Hãy dùng nút đăng.'; return; }
+  if (!f.edit) step2(f.path);
   const i = f.path.lastIndexOf('/'), full = `${GH}/new/main/${f.path.slice(0, i)}?filename=${encodeURIComponent(f.path.slice(i + 1))}&value=${encodeURIComponent(f.text)}`; const long = f.edit || full.length > 7000; const url = f.edit ? `${GH}/edit/main/${f.path}` : long ? full.slice(0, full.indexOf('&value=')) : full;
   if (long) copy(f.text); const w = window.open(url, '_blank'); if (w) w.opener = null;
   $('say').innerHTML = `${long ? 'Nội dung đã được chép: dán vào GitHub' : 'GitHub đã mở với nội dung điền sẵn'}, rồi bấm <b>Commit changes</b>.${w ? '' : ` <a href="${esc(url)}" target="_blank" rel="noopener">Mở GitHub</a>`}`; });
