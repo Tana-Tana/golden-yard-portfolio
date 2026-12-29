@@ -18,7 +18,7 @@ Chỉ tài khoản có quyền với repo này mới lưu được. Nội dung m
 - `blog/2026-12-29-ten-bai.md`: mỗi bài một file, ngày nằm trong tên file
 - `games/01-ten-game.json`: mỗi game một file, số đầu là thứ tự nhà
 - `site.json`: tên, giới thiệu, link, email
-- `yard-11.js`: sân chơi; `data-11.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
+- `yard-12.js`: sân chơi; `data-11.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
 - `lib/`: three.js 0.186.1 (giấy phép MIT)
 
 ## Chạy thử trên máy

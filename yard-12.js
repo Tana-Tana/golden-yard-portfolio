@@ -14,7 +14,7 @@ const HOUSE = [C.orange, C.teal, C.pink, C.blue, C.violet, 0x7cbf62, C.red];
 
 /* ---------- renderer ---------- */
 const canvas = $('view'); let gl;
-try { gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { $('say').textContent = 'The yard needs WebGL, which is turned off in this browser.'; throw new Error('no webgl'); }
+try { gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { $('load').className = 'err'; $('say').textContent = 'The yard needs WebGL, which is turned off in this browser.'; throw new Error('no webgl'); }
 gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = .95; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 400); let ratio = min(devicePixelRatio || 1, 2);
 const time = { value: 0 };
@@ -184,7 +184,7 @@ const clouds = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), toon
 const blimp = new THREE.Group(); { add(boneGeo(9, 2.1), V(C.pink), 0, 0, 0, blimp, false); add(rbox(2.6, 1.1, 1.3, .4), V(C.gold), 0, -3, 0, blimp, false); for (const s of [-1, 1]) add(new THREE.CylinderGeometry(.06, .06, 1.6), V(C.white), s, -2, 0, blimp, false); scene.add(blimp); }
 
 /* ---------- the pup ---------- */
-const gltf = await new GLTFLoader().loadAsync('./golden.glb').catch(e => { $('say').textContent = "The yard didn't load. Check the connection and refresh."; throw e; });
+const gltf = await new GLTFLoader().loadAsync('./golden.glb').catch(e => { $('load').className = 'err'; $('say').textContent = "The yard didn't load. Check the connection and refresh."; throw e; });
 const kennels = spots.map((p, i) => kennel(p, GAMES[i], i));
 const MID = .72, pup = new THREE.Group(), torso = new THREE.Group(), headG = new THREE.Group(), part = {}; scene.add(pup); pup.add(torso);
 gltf.scene.updateMatrixWorld(true); for (const o of [...gltf.scene.children]) { part[o.name] = o; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = m.material.name === 'coat' || m.material.name === 'scarf'; if (m.material.name === 'scarf') m.material = toy(toon({ color: 0xe56f88, side: THREE.DoubleSide })); else if (m.material.name === 'coat') { m.material = toon({ vertexColors: true, color: 0xe6e6e6 }); } else if (m.material.name === 'dark') m.material.roughness = .18; m.material.envMapIntensity = m.material.name === 'dark' ? .8 : 0; } }); o.position.y -= MID; torso.add(o); }
@@ -413,4 +413,4 @@ const SF = SUN.clone().normalize(), SX = new THREE.Vector3(0, 1, 0).cross(SF).no
 function frame(ms) { requestAnimationFrame(frame); const raw = ms / 1000 - last, dt = min(.05, raw); last = ms / 1000; time.value += dt; if (mode !== 'card') { acc += dt; while (acc >= H) { step(H); acc -= H; } } animate(time.value, dt); camera(time.value, dt); { const T = 54 / 2048, u = me.p.dot(SX), v = me.p.dot(SY); sun.target.position.copy(me.p).addScaledVector(SX, Math.round(u / T) * T - u).addScaledVector(SY, Math.round(v / T) * T - v); } sun.position.copy(sun.target.position).add(SUN); gl.render(scene, cam);
   if (++n > 60 && raw < .4) { slow += (raw - slow) * .05; if (slow > .026 && ratio > .8) { ratio = max(.8, ratio - .25); slow = .016; n = 0; size(); gl.render(scene, cam); } } }
 window.yard = { pet, animate, joy, grab, release, balls2: balls, part, sole, get held() { return held; }, gl, scene, get yaw() { return yaw; }, trick, travel, solids, me, cam, kennels, balls, sweep, step, get mode() { return mode; }, set yaw(v) { yaw = v; }, set zoom(v) { zoom = v; }, set pitch(v) { pitch = v; dragT = 99; } };
-requestAnimationFrame(t => { last = t / 1000; frame(t); $('load').classList.add('off'); $('title').hidden = $('bubble').hidden = false; $('hello').textContent = `${SITE.name}'s`; $('role').textContent = `Game portfolio of ${SITE.name}, ${SITE.role}`; const h = location.hash; if (h.startsWith('#post-')) readPost(h.slice(6)); });
+requestAnimationFrame(t => { last = t / 1000; frame(t); { const f = $('fill'), show = () => { $('load').classList.add('off'); $('title').hidden = $('bubble').hidden = false; setTimeout(() => $('load').remove(), 1000); }; setTimeout(() => { const from = getComputedStyle(f).transform; f.style.animation = 'none'; f.style.transform = 'none'; f.animate([{ transform: from }, { transform: 'none' }], { duration: calm ? 1 : 380, easing: 'ease-out' }); setTimeout(show, calm ? 0 : 480); }, max(0, 2200 - performance.now())); } $('hello').textContent = `${SITE.name}'s`; $('role').textContent = `Portfolio of ${SITE.name}, ${SITE.role}`; const h = location.hash; if (h.startsWith('#post-')) readPost(h.slice(6)); });
