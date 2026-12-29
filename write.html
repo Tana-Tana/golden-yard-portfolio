@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bàn viết của Tân</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="The owner's writing desk for a 3D game portfolio, in Vietnamese. It has forms to write a blog post in Markdown with a live preview, add a game, or edit the contact card, then hands the finished file to GitHub to save. A simple static-site editor or CMS.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{--ink:#3a1f4d;--cream:#fff8ea;--c:#3560b4;--h:"Baloo 2","Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{color-scheme:light;margin:0;background:var(--cream);color:var(--ink);font:500 18px/1.5 var(--h)}
+header{background:var(--c);color:#fff;padding:22px max(18px,calc(50vw - 590px)) 0}
+h1{font:800 40px/1.1 var(--h);margin:0 0 4px}header p{margin:0 0 16px}header a{color:#fff}
+nav{display:flex;gap:6px;overflow-x:auto}nav button{flex:none;border-radius:16px 16px 0 0;background:#ffffff2e;color:#fff;box-shadow:none}nav button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+button,.b{font:700 18px/1.2 var(--h);min-height:50px;padding:0 20px;border:0;border-radius:16px;background:#eadfff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.go{background:#ffc02e}:focus-visible{outline:3px solid #2c5cf0;outline-offset:2px}
+main{padding:24px max(18px,calc(50vw - 590px)) 50px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+label{display:block;font-weight:700;margin:14px 0 4px}label:first-child{margin-top:0}
+input,textarea{width:100%;font:500 17px/1.5 var(--h);color:var(--ink);background:#fff;border:2px solid #cdbadb;border-radius:14px;padding:10px 14px;min-height:48px}
+textarea{resize:vertical;min-height:110px}#body{min-height:380px;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+small{display:block;font-size:16px;margin-top:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.say{margin-top:14px;font-weight:600}
+#view{background:#fff;border-radius:22px;padding:22px 26px;overflow-wrap:anywhere}#view h2{font:800 34px/1.15 var(--h);margin:0 0 6px}#view h3{font-size:25px;line-height:1.2;margin:20px 0 6px}#view img{max-width:100%;border-radius:14px}#view pre{overflow-x:auto;background:var(--ink);color:#fff;padding:14px;border-radius:14px;font-size:15px}#view blockquote{margin:0 0 14px;padding:10px 16px;background:#f0e8f8;border-radius:14px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Bàn viết</h1><p>Soạn ở đây, rồi lưu bằng tài khoản GitHub của bạn. Trang cập nhật sau khoảng một phút. <a href="./">Về sân chơi</a></p>
+<nav><button data-t="post" aria-pressed="true">Viết bài</button><button data-t="game" aria-pressed="false">Thêm game</button><button data-t="me" aria-pressed="false">Thông tin liên hệ</button></nav></header>
+<main>
+<section id="t-post" class="two"><div>
+ <label for="title">Tiêu đề</label><input id="title" autocomplete="off">
+ <label for="date">Ngày đăng</label><input id="date" type="date">
+ <label for="body">Nội dung</label><textarea id="body" placeholder="Viết ở đây.&#10;&#10;## Mục lớn&#10;**chữ đậm**, *chữ nghiêng*&#10;- gạch đầu dòng&#10;[tên link](https://...)&#10;![mô tả ảnh](blog/anh.png)"></textarea>
+ <small>Bản nháp tự lưu trong trình duyệt này.</small>
+ <div class="row"><button class="go" data-pub="post">Đăng bài</button><button data-copy="post">Chép nội dung</button><a class="b" data-up="blog" target="_blank" rel="noopener">Tải ảnh lên</a></div></div>
+ <div id="view"></div></section>
+<section id="t-game" class="two" hidden><div>
+ <label for="g-name">Tên game</label><input id="g-name" autocomplete="off">
+ <label for="g-genre">Thể loại</label><input id="g-genre" placeholder="Puzzle, Android" autocomplete="off">
+ <label for="g-text">Giới thiệu</label><textarea id="g-text"></textarea>
+ <label for="g-how">Cách chơi, mỗi dòng một ý</label><textarea id="g-how"></textarea></div><div>
+ <label for="g-url">Link game (Google Play, itch.io...)</label><input id="g-url" type="url" placeholder="https://" autocomplete="off">
+ <label for="g-file">Hoặc tên file HTML để chơi ngay trong trang</label><input id="g-file" placeholder="ten-game.html" autocomplete="off"><small>Bấm "Tải file game lên" để đưa file đó vào thư mục games trước.</small>
+ <label for="g-no">Thứ tự nhà (1 là nhà chính giữa)</label><input id="g-no" type="number" min="1" max="99" value="1">
+ <div class="row"><button class="go" data-pub="game">Thêm game</button><button data-copy="game">Chép nội dung</button><a class="b" data-up="games" target="_blank" rel="noopener">Tải file game lên</a></div></div></section>
+<section id="t-me" class="two" hidden><div>
+ <label for="m-name">Tên</label><input id="m-name" autocomplete="off"><label for="m-role">Nghề nghiệp</label><input id="m-role" autocomplete="off"><label for="m-about">Giới thiệu</label><textarea id="m-about"></textarea></div><div>
+ <label for="m-email">Email công khai (bỏ trống nếu không muốn hiện)</label><input id="m-email" type="email" autocomplete="off"><label for="m-links">Link, mỗi dòng: tên: địa chỉ</label><textarea id="m-links"></textarea>
+ <div class="row"><button class="go" data-pub="me">Chép và mở GitHub</button></div><small>GitHub mở file site.json: chọn hết nội dung cũ, dán bản mới vào, rồi bấm Commit changes.</small></div></section>
+<p class="say" id="say" role="status"></p>
+</main>
+<script type="module">
+import { md, esc, post } from './data.js';
+const $ = i => document.getElementById(i), site = await fetch('./site.json').then(r => r.json()).catch(() => ({ links: [] })), repo = site.repo || '', GH = `https://github.com/${repo}`;
+const F = ['title', 'date', 'body', 'g-name', 'g-genre', 'g-text', 'g-how', 'g-url', 'g-file', 'g-no']; let d = {}; try { d = JSON.parse(localStorage.getItem('desk')) || {}; } catch { }
+const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; for (const f of F) if (d[f]) $(f).value = d[f]; if (!$('date').value) $('date').value = today;
+$('m-name').value = site.name || ''; $('m-role').value = site.role || ''; $('m-about').value = site.about || ''; $('m-email').value = site.email || ''; $('m-links').value = (site.links || []).map(l => l.join(': ')).join('\n');
+for (const a of document.querySelectorAll('[data-up]')) a.href = `${GH}/upload/main/${a.dataset.up}`;
+const lines = v => v.split('\n').map(x => x.trim()).filter(Boolean), slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+function draw() { const o = {}; for (const f of F) o[f] = $(f).value; try { localStorage.setItem('desk', JSON.stringify(o)); } catch { } $('view').innerHTML = `<h2>${esc($('title').value || 'Tiêu đề bài viết')}</h2>${$('body').value ? md($('body').value) : '<p>Bản xem trước hiện ở đây khi bạn viết.</p>'}`; }
+document.querySelector('main').addEventListener('input', draw); draw();
+document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of document.querySelectorAll('nav button')) { const on = x === b; x.setAttribute('aria-pressed', on); $('t-' + x.dataset.t).hidden = !on; } $('say').textContent = ''; };
+/* each tab builds one file: a path in the repo and its text */
+const make = { post() { const t = $('title').value.trim(), b = $('body').value.trim(); if (!t || !b) throw 'Bài cần có tiêu đề và nội dung.'; return { path: `blog/${$('date').value || today}-${slug(t) || 'bai-viet'}.md`, text: `# ${t}\n\n${b}\n` }; },
+  game() { const n = $('g-name').value.trim(), u = $('g-url').value.trim(), f = $('g-file').value.trim().replace(/^games\//, ''); if (!n) throw 'Game cần có tên.'; if (u && !/^https:\/\//.test(u)) throw 'Link cần bắt đầu bằng https://'; if (f && !/^[\w][\w.-]*\.html$/.test(f)) throw 'Tên file chỉ gồm chữ không dấu, số, gạch nối và đuôi .html'; return { path: `games/${String($('g-no').value || 1).padStart(2, '0')}-${slug(n) || 'game'}.json`, text: JSON.stringify({ name: n, genre: $('g-genre').value.trim(), text: $('g-text').value.trim(), how: lines($('g-how').value), url: u, file: f ? 'games/' + f : '' }, null, 2) + '\n' }; },
+  me() { const links = lines($('m-links').value).map(l => { const m = l.match(/^([^:]+):\s*(https:\/\/\S+)$/); if (!m) throw `Dòng này cần dạng "tên: https://...": ${l}`; return [m[1].trim(), m[2]]; }); return { path: 'site.json', edit: 1, text: JSON.stringify({ name: $('m-name').value.trim(), role: $('m-role').value.trim(), about: $('m-about').value.trim(), links, email: $('m-email').value.trim(), repo }, null, 2) + '\n' }; } };
+const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+document.querySelector('main').addEventListener('click', async e => { const b = e.target.closest('[data-pub],[data-copy]'); if (!b) return; let f; try { f = make[b.dataset.pub || b.dataset.copy](); } catch (m) { $('say').textContent = m; return; }
+  if (b.dataset.copy) { $('say').textContent = await copy(f.text) ? `Đã chép. Tên file: ${f.path}` : 'Trình duyệt không cho chép. Hãy dùng nút đăng.'; return; }
+  const i = f.path.lastIndexOf('/'), full = `${GH}/new/main/${f.path.slice(0, i)}?filename=${encodeURIComponent(f.path.slice(i + 1))}&value=${encodeURIComponent(f.text)}`; const long = f.edit || full.length > 7000; const url = f.edit ? `${GH}/edit/main/${f.path}` : long ? full.slice(0, full.indexOf('&value=')) : full;
+  if (long) copy(f.text); const w = window.open(url, '_blank'); if (w) w.opener = null;
+  $('say').innerHTML = `${long ? 'Nội dung đã được chép: dán vào GitHub' : 'GitHub đã mở với nội dung điền sẵn'}, rồi bấm <b>Commit changes</b>.${w ? '' : ` <a href="${esc(url)}" target="_blank" rel="noopener">Mở GitHub</a>`}`; });
+void post;
+</script>
+</body>
+</html>

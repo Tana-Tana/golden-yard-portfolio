@@ -1,0 +1,26 @@
+# Golden yard
+
+Portfolio 3D của Tân: điều khiển chú chó Golden đi quanh sảnh để xem game, đọc blog và liên hệ.
+Trang tĩnh, không cần build, chạy bằng GitHub Pages.
+
+## Cập nhật nội dung
+
+Mở `write.html` trên trang của bạn (ví dụ `https://tana-tana.github.io/golden-yard-portfolio/write.html`):
+
+- **Viết bài**: soạn, xem trước, bấm **Đăng bài**. GitHub mở ra với nội dung điền sẵn, bấm **Commit changes**.
+- **Thêm game**: điền thông tin, dán link hoặc tải file HTML lên để chơi ngay trong trang. Tối đa 7 game.
+- **Thông tin liên hệ**: sửa `site.json`.
+
+Chỉ tài khoản có quyền với repo này mới lưu được. Nội dung mới hiện sau khoảng một phút; khách đang mở trang có thể thấy chậm hơn tối đa 5 phút.
+
+## Cấu trúc
+
+- `blog/2026-12-29-ten-bai.md`: mỗi bài một file, ngày nằm trong tên file
+- `games/01-ten-game.json`: mỗi game một file, số đầu là thứ tự nhà
+- `site.json`: tên, giới thiệu, link, email
+- `yard.js`: sân chơi; `data.js`: đọc nội dung; `golden.glb`: chú chó
+- `lib/`: three.js 0.186.1 (giấy phép MIT)
+
+## Chạy thử trên máy
+
+`python3 -m http.server` rồi mở `http://localhost:8000`.
