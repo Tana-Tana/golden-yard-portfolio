@@ -18,12 +18,12 @@ Chỉ tài khoản có quyền với repo này mới lưu được. Nội dung m
 - `blog/2026-12-29-ten-bai.md`: mỗi bài một file, ngày nằm trong tên file
 - `games/01-ten-game.json`: mỗi game một file, số đầu là thứ tự nhà
 - `site.json`: tên, họ tên đầy đủ, giới thiệu, số điện thoại, email, link
-- `yard-24.js`: sân chơi; `data-24.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
+- `yard-25.js`: sân chơi; `data-24.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
 - `lib/`: three.js 0.186.1 (giấy phép MIT)
 
 ## Chạy thử trên máy
 
 `python3 -m http.server` rồi mở `http://localhost:8000`.
-- `music.mp3`: nhạc nền, "Chill lofi inspired" của omfgdude, bản lặp của qubodup (OpenGameArt, CC0)
+- `tune-1.mp3`, `tune-2.mp3`: nhạc nền không lời, "Advertisements" và "Childhood" trong bộ Chillout Instrumentals của Holizna (OpenGameArt, CC0)
 - `popup.mp3`: nhạc trong popup Blog và Contact, "Cozy Puzzle Stage Select" của MintoDog (OpenGameArt, CC0)
-- `sfx.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-24.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
+- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-25.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
