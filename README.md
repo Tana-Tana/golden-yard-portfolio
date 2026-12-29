@@ -21,7 +21,7 @@ Chỉ tài khoản có quyền với repo này mới lưu được. Nội dung m
 - `houses/img/`: ảnh. `play/`: game chơi ngay trong trang, mỗi game một thư mục
 - `houses-32.js`, `houses-33.css`: giao diện bên trong ba nhà
 - `site.json`: tên, họ tên đầy đủ, giới thiệu, số điện thoại, email, link
-- `yard-35.js`: sân chơi; `data-32.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
+- `yard-36.js`: sân chơi; `data-32.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
 - `lib/`: three.js 0.186.1 (giấy phép MIT)
 
 Mọi dữ liệu (chú chó, nhạc, âm thanh, font, thư viện, bài viết, game) nằm trong repo này; trang không gọi máy chủ nào khác.
@@ -29,6 +29,6 @@ Mọi dữ liệu (chú chó, nhạc, âm thanh, font, thư viện, bài viết,
 ## Chạy thử trên máy
 
 `python3 -m http.server` rồi mở `http://localhost:8000`.
-- `tune-7.mp3`, `tune-8.mp3`: nhạc nền không lời, "The Love Cycle (Guitar)" của Pro Sensory (Alex Mcculloch) và "Calming RPG Town Theme" của Destin715 (OpenGameArt, CC0)
+- `tune-9.mp3`: nhạc nền không lời, "Sunset Plains" của Yoiyami (OpenGameArt, CC0)
 - `popup-35.mp3`: nhạc trong popup Blog và Contact, "Cozy Puzzle Stage Select" của MintoDog (OpenGameArt, CC0)
-- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-35.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
+- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-36.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
