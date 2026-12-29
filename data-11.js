@@ -19,7 +19,7 @@ export function md(src) {
 }
 /* 2026-12-29-my-first-post.md: the date and address come from the file name, the title from the first "# " line */
 export function post(file, text) { const m = file.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/), t = text.match(/^#\s+(.+)$/m); const body = t ? text.replace(t[0], '') : text; const plain = body.replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#>*`]/g, '').trim(); return { file, date: m?.[1] || '', slug: (m?.[2] || file.replace(/\.md$/, '')).toLowerCase(), title: t?.[1].trim() || 'Untitled', short: (plain.split(/\n\s*\n/)[0] || '').replace(/\s+/g, ' ').slice(0, 170), body }; }
-const get = async (u, kind) => { try { const r = await fetch(u); return r.ok ? await r[kind]() : null; } catch { return null; } };
+const get = async (u, kind) => { try { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? await r[kind]() : null; } catch { return null; } };
 /* File names in a folder. On the live site GitHub is asked, so a new file shows up without editing any index. */
 async function names(dir, ext, repo) {
   const own = (await get(`./${dir}/index.json`, 'json')) || []; let live = [];
