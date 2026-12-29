@@ -462,7 +462,7 @@ $('play').onclick = begin;
 $('doors').onclick = e => { const b = e.target.closest('button'); if (b?.dataset.z === 'contact') openContact(); };
 
 /* fell into the clouds: a soft white-out, then back to the start, same as pressing R */
-function sink() { me.sink = true; if (held) { const b = held; held = null; b.held = false; b.m.position.set(...b.home); b.v.set(0, 0, 0); } me.v.y = max(me.v.y, -7); puff(me.p.x, SEA + .8, me.p.z, 46, DUST, 8, .62, 1.1, 9); SFX.poof(); $('mist').classList.add('on'); setTimeout(() => { home(); me.sink = false; $('mist').classList.remove('on'); }, calm ? 60 : 460); }
+function sink() { me.sink = true; if (held) { const b = held; held = null; b.held = false; b.m.position.set(...b.home); b.v.set(0, 0, 0); } me.v.y = max(me.v.y, -7); puff(me.p.x, SEA + .8, me.p.z, 46, DUST, 8, .62, 1.1, 9); SFX.poof(); $('mist').classList.add('on'); setTimeout(() => { home(); me.sink = false; $('mist').classList.remove('on'); }, 460); }
 function home() { puff(me.p.x, me.p.y + .5, me.p.z, 14, DUST, 4, .2); me.p.set(0, .02, 6.4); me.v.set(0, 0, 0); me.stun = me.tumble = me.jam = 0; me.trick = null; me.on = null; me.safe.copy(me.p); me.face = PI; yaw = 0; pitch = REST; hush(); aim.set(0, 1.5, 6.4); me.sv = 6; puff(0, .5, 6.4, 16, PARTY, 5, .14); SFX.jump(); canvas.focus({ preventScroll: true }); }
 $('reset').onclick = home; addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 /* ---------- menu: jump straight to a zone ---------- */
