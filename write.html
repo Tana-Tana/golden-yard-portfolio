@@ -19,7 +19,7 @@ button,.b{font:700 18px/1.2 var(--h);min-height:50px;padding:0 20px;border:0;bor
 main{padding:24px max(18px,calc(50vw - 590px)) 50px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 label{display:block;font-weight:700;margin:14px 0 4px}label:first-child{margin-top:0}
-input,textarea{width:100%;font:500 17px/1.5 var(--h);color:var(--ink);background:#fff;border:2px solid #cdbadb;border-radius:14px;padding:10px 14px;min-height:48px}
+input,textarea,select{width:100%;font:500 17px/1.5 var(--h);color:var(--ink);background:#fff;border:2px solid #cdbadb;border-radius:14px;padding:10px 14px;min-height:48px}
 textarea{resize:vertical;min-height:110px}#body{min-height:380px;font-family:ui-monospace,Consolas,monospace;font-size:16px}
 small{display:block;font-size:16px;margin-top:3px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.say{margin-top:14px;font-weight:600}
@@ -39,14 +39,19 @@ small{display:block;font-size:16px;margin-top:3px}
  <div class="row"><button class="go" data-pub="post">Đăng bài</button><button data-copy="post">Chép nội dung</button><a class="b" data-up="blog" target="_blank" rel="noopener">Tải ảnh lên</a></div></div>
  <div id="view"></div></section>
 <section id="t-game" class="two" hidden><div>
- <label for="g-name">Tên game</label><input id="g-name" autocomplete="off">
- <label for="g-genre">Thể loại</label><input id="g-genre" placeholder="Puzzle, Android" autocomplete="off">
+ <label for="g-house">Đặt vào nhà</label><select id="g-house"><option value="games">Games (game tâm đắc)</option><option value="projects">Journey, khu Projects (tự code)</option><option value="ideas">Ideas (ý tưởng, prototype)</option></select>
+ <label for="g-name">Tên</label><input id="g-name" autocomplete="off">
+ <label for="g-genre">Thể loại</label><input id="g-genre" placeholder="Puzzle" autocomplete="off">
  <label for="g-text">Giới thiệu</label><textarea id="g-text"></textarea>
- <label for="g-how">Cách chơi, mỗi dòng một ý</label><textarea id="g-how"></textarea></div><div>
- <label for="g-url">Link game (Google Play, itch.io...)</label><input id="g-url" type="url" placeholder="https://" autocomplete="off">
- <label for="g-file">Hoặc tên file HTML để chơi ngay trong trang</label><input id="g-file" placeholder="ten-game.html" autocomplete="off"><small>Bấm "Tải file game lên" để đưa file đó vào thư mục games trước.</small>
- <label for="g-no">Thứ tự nhà (1 là nhà chính giữa)</label><input id="g-no" type="number" min="1" max="99" value="1">
- <div class="row"><button class="go" data-pub="game">Thêm game</button><button data-copy="game">Chép nội dung</button><a class="b" data-up="games" target="_blank" rel="noopener">Tải file game lên</a></div></div></section>
+ <label for="g-how">Ideas: cách chơi, mỗi dòng một ý</label><textarea id="g-how"></textarea>
+ <label for="g-when">Thời gian</label><input id="g-when" placeholder="Jan to Mar 2026" autocomplete="off"></div><div>
+ <label for="g-role">Vai trò</label><input id="g-role" placeholder="Solo" autocomplete="off">
+ <label for="g-img">Tên file ảnh, mỗi dòng một ảnh</label><textarea id="g-img" placeholder="ten-game.webp"></textarea><small>Bấm "Tải ảnh lên" trước. Ảnh nằm trong thư mục houses/img.</small>
+ <label for="g-video">Link video (YouTube hoặc Google Drive)</label><input id="g-video" type="url" placeholder="https://" autocomplete="off">
+ <label for="g-url">Link store</label><input id="g-url" type="url" placeholder="https://" autocomplete="off">
+ <label for="g-git">Link GitHub</label><input id="g-git" type="url" placeholder="https://" autocomplete="off">
+ <label for="g-file">Ideas: file game để chơi ngay</label><input id="g-file" placeholder="play/ten-game/index.html" autocomplete="off">
+ <div class="row"><button class="go" data-pub="game">Chép và mở GitHub</button><button data-copy="game">Chép nội dung</button><a class="b" data-up="houses/img" target="_blank" rel="noopener">Tải ảnh lên</a></div><small>GitHub mở file của nhà đó: chọn hết nội dung cũ, dán bản mới vào, rồi bấm Commit changes. Muốn sửa game đã có thì sửa thẳng trong file đó.</small></div></section>
 <section id="t-me" class="two" hidden><div>
  <label for="m-name">Tên</label><input id="m-name" autocomplete="off"><label for="m-role">Nghề nghiệp</label><input id="m-role" autocomplete="off"><label for="m-about">Giới thiệu</label><textarea id="m-about"></textarea></div><div>
  <label for="m-email">Email công khai (bỏ trống nếu không muốn hiện)</label><input id="m-email" type="email" autocomplete="off"><label for="m-links">Link, mỗi dòng: tên: địa chỉ</label><textarea id="m-links"></textarea>
@@ -54,9 +59,9 @@ small{display:block;font-size:16px;margin-top:3px}
 <p class="say" id="say" role="status"></p><div class="say" id="step2" hidden></div>
 </main>
 <script type="module">
-import { md, esc, post } from './data-26.js';
+import { md, esc, post } from './data-32.js';
 const $ = i => document.getElementById(i), site = await fetch('./site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ links: [] })), repo = site.repo || '', GH = `https://github.com/${repo}`;
-const F = ['title', 'date', 'body', 'g-name', 'g-genre', 'g-text', 'g-how', 'g-url', 'g-file', 'g-no']; let d = {}; try { d = JSON.parse(localStorage.getItem('desk')) || {}; } catch { }
+const F = ['title', 'date', 'body', 'g-name', 'g-genre', 'g-text', 'g-how', 'g-when', 'g-role', 'g-img', 'g-video', 'g-url', 'g-git', 'g-file']; let d = {}; try { d = JSON.parse(localStorage.getItem('desk')) || {}; } catch { }
 const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; for (const f of F) if (d[f]) $(f).value = d[f]; if (!$('date').value) $('date').value = today;
 $('m-name').value = site.name || ''; $('m-role').value = site.role || ''; $('m-about').value = site.about || ''; $('m-email').value = site.email || ''; $('m-links').value = (site.links || []).map(l => l.join(': ')).join('\n');
 for (const a of document.querySelectorAll('[data-up]')) a.href = `${GH}/upload/main/${a.dataset.up}`;
@@ -66,12 +71,15 @@ document.querySelector('main').addEventListener('input', draw); draw();
 document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of document.querySelectorAll('nav button')) { const on = x === b; x.setAttribute('aria-pressed', on); $('t-' + x.dataset.t).hidden = !on; } $('say').textContent = ''; };
 /* each tab builds one file: a path in the repo and its text */
 const make = { post() { const t = $('title').value.trim(), b = $('body').value.trim(); if (!t || !b) throw 'Bài cần có tiêu đề và nội dung.'; return { path: `blog/${$('date').value || today}-${slug(t) || 'bai-viet'}.md`, text: `# ${t}\n\n${b}\n` }; },
-  game() { const n = $('g-name').value.trim(), u = $('g-url').value.trim(), f = $('g-file').value.trim().replace(/^games\//, ''); if (!n) throw 'Game cần có tên.'; if (u && !/^https:\/\//.test(u)) throw 'Link cần bắt đầu bằng https://'; if (f && !/^[\w][\w.-]*\.html$/.test(f)) throw 'Tên file chỉ gồm chữ không dấu, số, gạch nối và đuôi .html'; return { path: `games/${String($('g-no').value || 1).padStart(2, '0')}-${slug(n) || 'game'}.json`, text: JSON.stringify({ name: n, genre: $('g-genre').value.trim(), text: $('g-text').value.trim(), how: lines($('g-how').value), url: u, file: f ? 'games/' + f : '' }, null, 2) + '\n' }; },
+  async game() { const v = i => $(i).value.trim(), h = v('g-house'), n = v('g-name'); if (!n) throw 'Cần có tên.'; for (const i of ['g-video', 'g-url', 'g-git']) if (v(i) && !/^https:\/\//.test(v(i))) throw 'Link cần bắt đầu bằng https://'; const f = v('g-file'); if (f && !/^play\/[\w][\w./-]*\.html$/.test(f)) throw 'File game cần dạng play/ten-game/index.html';
+    const imgs = lines(v('g-img')).map(x => 'houses/img/' + x.replace(/^.*\//, '')), file = h === 'projects' ? 'journey' : h, d = await fetch(`./houses/${file}.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => null); if (!d) throw 'Không đọc được danh sách của nhà này. Hãy tải lại trang.';
+    const base = { name: n, genre: v('g-genre') }; (d[h] ||= []).push(h === 'ideas' ? { ...base, status: f ? 'Playable' : 'Idea', text: v('g-text'), how: lines(v('g-how')), cover: imgs[0] || '', play: f } : h === 'games' ? { ...base, time: '', when: v('g-when'), role: v('g-role'), team: [], award: '', text: v('g-text'), images: imgs, video: v('g-video'), store: v('g-url'), github: v('g-git') } : { ...base, kind: 'game', when: v('g-when'), role: v('g-role'), text: v('g-text'), learned: '', tech: [], images: imgs, video: v('g-video'), github: v('g-git') });
+    return { path: `houses/${file}.json`, edit: 1, text: JSON.stringify(d, null, 2) + '\n' }; },
   me() { const links = lines($('m-links').value).map(l => { const m = l.match(/^([^:]+):\s*(https:\/\/\S+)$/); if (!m) throw `Dòng này cần dạng "tên: https://...": ${l}`; return [m[1].trim(), m[2]]; }); return { path: 'site.json', edit: 1, text: JSON.stringify({ name: $('m-name').value.trim(), role: $('m-role').value.trim(), about: $('m-about').value.trim(), links, email: $('m-email').value.trim(), repo }, null, 2) + '\n' }; } };
 /* the yard only shows files named in index.json, so a new post or game needs its name added there */
 async function step2(path) { const [dir, file] = path.split('/'), old = await fetch(`./${dir}/index.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => []), text = JSON.stringify([...new Set([...old, file])].sort(), null, 2) + '\n', box = $('step2'); box.hidden = false; box.innerHTML = `<b>Bước 2:</b> thêm tên file vào danh sách để sân chơi hiện nó. Bấm nút dưới, chọn hết nội dung cũ trong GitHub, dán bản mới rồi bấm <b>Commit changes</b>.<div class="row"><button class="go">Chép danh sách và mở GitHub</button></div>`; box.querySelector('button').onclick = () => { copy(text); const w = window.open(`${GH}/edit/main/${dir}/index.json`, '_blank'); if (w) w.opener = null; }; }
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
-document.querySelector('main').addEventListener('click', async e => { const b = e.target.closest('[data-pub],[data-copy]'); if (!b) return; let f; try { f = make[b.dataset.pub || b.dataset.copy](); } catch (m) { $('say').textContent = m; return; }
+document.querySelector('main').addEventListener('click', async e => { const b = e.target.closest('[data-pub],[data-copy]'); if (!b) return; let f; try { f = await make[b.dataset.pub || b.dataset.copy](); } catch (m) { $('say').textContent = m; return; }
   if (b.dataset.copy) { $('say').textContent = await copy(f.text) ? `Đã chép. Tên file: ${f.path}` : 'Trình duyệt không cho chép. Hãy dùng nút đăng.'; return; }
   if (!f.edit) step2(f.path);
   const i = f.path.lastIndexOf('/'), full = `${GH}/new/main/${f.path.slice(0, i)}?filename=${encodeURIComponent(f.path.slice(i + 1))}&value=${encodeURIComponent(f.text)}`; const long = f.edit || full.length > 7000; const url = f.edit ? `${GH}/edit/main/${f.path}` : long ? full.slice(0, full.indexOf('&value=')) : full;

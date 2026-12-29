@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Match-3 heavy</title>
+<meta name="claude:search" content="A 3D block jam puzzle on a balance scale. Tap a cube pet with a clear way out and it walks into a seven-slot tray, where three of a kind clear, while the board tips left or right as weight leaves it. Fifteen levels tagged easy, normal and hard on boards of many shapes, a tutorial, barrels, pipes, ice, ropes and four boosters. A triple-match game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(../../lib/fredoka.woff2) format('woff2')}@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(../../lib/nunito.woff2) format('woff2')}</style>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Cube pets on a balance scale"></canvas>
+
+<main id="home" class="screen">
+  <header class="sign"><h1>Match-3 heavy</h1></header>
+  <p class="lead">Match three pets. Keep the scale level.</p>
+  <div class="stage" id="homeStage"></div>
+  <nav id="levels" aria-label="Levels"></nav>
+</main>
+
+<main id="play" class="screen" hidden>
+  <header class="bar">
+    <button id="back" class="icon" aria-label="All levels"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2><span id="name"></span> <span id="tag" class="tag"></span></h2>
+    <button id="restart" class="icon" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M18 3v5h-5"/></svg></button>
+    <button id="mute" class="icon" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9q2 3 0 6"/><path class="off" d="M4 4l16 16"/></svg></button>
+  </header>
+  <p id="hint" role="status"></p>
+  <div class="stage" id="playStage"></div>
+  <footer id="boosters"></footer>
+</main>
+
+<div id="hand" hidden aria-hidden="true"><svg viewBox="0 0 64 72"><path d="M22 34V11a6 6 0 0 1 12 0v18l17 4c5 1 8 5 7 10l-3 15c-1 6-6 10-12 10H33c-5 0-9-2-12-6L8 46c-3-4-1-8 2-10s6-1 8 1z"/></svg></div>
+<div id="modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h2 id="mTitle"></h2><p id="mText"></p><div id="mButtons"></div>
+</section></div>
+<p id="fail" hidden>This game needs WebGL, which this browser has turned off.</p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

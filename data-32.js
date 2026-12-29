@@ -20,13 +20,12 @@ export function md(src) {
 /* 2026-12-29-my-first-post.md: the date and address come from the file name, the title from the first "# " line */
 export function post(file, text) { const m = file.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/), t = text.match(/^#\s+(.+)$/m); const body = t ? text.replace(t[0], '') : text; const plain = body.replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#>*`]/g, '').trim(); return { file, date: m?.[1] || '', slug: (m?.[2] || file.replace(/\.md$/, '')).toLowerCase(), title: t?.[1].trim() || 'Untitled', short: (plain.split(/\n\s*\n/)[0] || '').replace(/\s+/g, ' ').slice(0, 170), body }; }
 const get = async (u, kind, ms = 20000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { cache: 'no-cache', signal: c.signal }); return r.ok ? await r[kind]() : null; } catch { return null; } finally { clearTimeout(t); } };
-/* Everything comes from this site's own files. blog/index.json and games/index.json list what each folder holds. */
+/* Everything comes from this site's own files. blog/index.json lists the posts; the houses read their own files in houses/. */
 const names = async (dir, ext) => { const l = await get(`./${dir}/index.json`, 'json'); return [...new Set(Array.isArray(l) ? l : [])].filter(n => typeof n === 'string' && /^[\w.-]+$/.test(n) && n.endsWith(ext) && n !== 'index.json'); };
 /* used if site.json ever fails to load, so the name and contact details are never blank */
 const OWN = {"name": "Tan", "fullName": "Phan Thanh Tân", "role": "Game Developer", "about": "I build reusable game logic for mobile, mostly puzzle games, and I like putting computer vision inside games. Say hi if you'd like to make something together.", "email": "phanthanhtan.work@gmail.com", "phone": "0346073314", "links": [["Facebook", "https://www.facebook.com/tana.tana.1403/"], ["LinkedIn", "https://www.linkedin.com/in/tana-tana/"], ["GitHub", "https://github.com/Tana-Tana"]], "repo": "Tana-Tana/golden-yard-portfolio"};
 export async function load() {
-  const [own, p, g] = await Promise.all([get('./site.json', 'json'), names('blog', '.md'), names('games', '.json')]), site = own || OWN;
+  const [own, p] = await Promise.all([get('./site.json', 'json'), names('blog', '.md')]), site = own || OWN;
   const posts = (await Promise.all(p.map(async f => { const t = await get('./blog/' + f, 'text'); return t === null ? null : post(f, t); }))).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
-  const games = (await Promise.all(g.sort().map(f => get('./games/' + f, 'json')))).filter(x => x?.name).slice(0, 7);
-  return { site, posts, games };
+  return { site, posts };
 }
