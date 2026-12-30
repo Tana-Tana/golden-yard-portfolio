@@ -6,11 +6,11 @@
    "github": "https://github.com/Tana-Tana/Tiny_Swords_ASL",
    "images": [
     "houses/img/tiny-swords-map.webp",
-    "houses/img/up-f42e16d86949.webp",
     "houses/img/up-0a014112c981.webp",
     "houses/img/up-6bb9b17cf4b4.webp",
     "houses/img/up-9d0393fdaaa9.webp",
-    "houses/img/up-64b960241bb1.webp"
+    "houses/img/up-64b960241bb1.webp",
+    "houses/img/up-e19217045648.webp"
    ],
    "name": "Tiny Swords ASL",
    "note": "AI (Computer Vision, ML) + Game",
