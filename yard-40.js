@@ -509,7 +509,7 @@ function close() { SFX.close(); const c = $('card'); c.classList.add('bye'); set
 $('x').onclick = close; $('card').onclick = e => { if (e.target === $('card')) return close(); const p = e.target.closest('[data-post]'); if (p) readPost(p.dataset.post); if (e.target.closest('[data-list]')) openBlog(); };
 const day = d => { const m = d.match(/^(\d+)-(\d+)-(\d+)$/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 /* ---------- inside a house: its own file, fetched when a door is first opened (or a moment after the yard is up) ---------- */
-const rooms = { mod: null, on: false, full: false, busy: false, playing: false, x: 0, y: 0 }; const loadRooms = () => rooms.mod ??= import('./houses-39.js').catch(e => { rooms.mod = null; throw e; });
+const rooms = { mod: null, on: false, full: false, busy: false, playing: false, x: 0, y: 0 }; const loadRooms = () => rooms.mod ??= import('./houses-40.js').catch(e => { rooms.mod = null; throw e; });
 const HOOKS = { play: (...a) => play(...a), playing: v => { rooms.playing = v; } };
 async function enterHouse(id, k) { if (rooms.on || rooms.busy) return; rooms.busy = true; if (mode !== 'card') back = mode; if (mode === 'title') { back = 'title'; } mode = 'card'; setWheel(false); coach(false); if (helpOn) help(false); for (const q in keys) delete keys[q]; me.hold = false; me.v.set(0, 0, 0); $('near').hidden = $('throw').hidden = true; said = ''; near = null; SFX.boing();
   VA.set(0, 1.6, 3.4); k ? k.g.localToWorld(VA).project(cam) : VA.set(0, 0, 0); rooms.x = clamp((VA.x * .5 + .5) * innerWidth, 0, innerWidth); rooms.y = clamp((.5 - VA.y * .5) * innerHeight, 0, innerHeight);
