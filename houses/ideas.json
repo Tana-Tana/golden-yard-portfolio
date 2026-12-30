@@ -1,32 +1,18 @@
 {
-  "ideas": [
-    {
-      "name": "Gumdrop Gates",
-      "genre": "Arena defense",
-      "status": "Playable",
-      "text": "You are Nilo, a little storm fox. Keep the Wishing Star safe from naughty creatures for ten waves.",
-      "how": [
-        "Right-click to move or attack",
-        "Hold Q, W, E or R to aim, release to cast",
-        "Press 1 to 4 to upgrade abilities",
-        "Pick a relic after every wave"
-      ],
-      "cover": "houses/img/gumdrop-gates.webp",
-      "play": "play/gumdrop-gates/index.html"
-    },
-    {
-      "name": "Match-3 Heavy",
-      "genre": "Block jam puzzle",
-      "status": "Playable",
-      "text": "Match three pets, but mind the scale: the board tips as weight leaves it.",
-      "how": [
-        "Tap a pet that has a clear way out",
-        "Three of a kind in the tray clear",
-        "Take from the heavy side to stay level",
-        "Stuck? Use undo, step out, shuffle or magnet"
-      ],
-      "cover": "houses/img/match-3-heavy.webp",
-      "play": "play/match-3-heavy/index.html"
-    }
-  ]
+ "ideas": [
+  {
+   "cover": "houses/img/match-3-heavy.webp",
+   "genre": "Block jam puzzle",
+   "how": [
+    "Tap a pet that has a clear way out",
+    "Three of a kind in the tray clear",
+    "Take from the heavy side to stay level",
+    "Stuck? Use undo, step out, shuffle or magnet"
+   ],
+   "name": "Match-3 Heavy",
+   "play": "play/match-3-heavy/index.html",
+   "status": "Playable",
+   "text": "Match three pets, but mind the scale: the board tips as weight leaves it."
+  }
+ ]
 }

@@ -15,7 +15,7 @@ Chỉ tài khoản có quyền với repo này mới lưu được. Nội dung m
 
 ## Bảng dữ liệu (bản trên Claude)
 
-Trên bản Claude, chỉ tài khoản chủ trang thấy nút cây bút ở màn hình chính và trong ba nhà. Nhập đúng mã (chủ trang tự đặt, `lock-39.js`) thì nút này mở bảng để sửa, thêm, xoá, tải ảnh; bấm **Save** là game dùng ngay. Dữ liệu nằm trong kho của trang Claude. Bản GitHub không có kho đó nên đọc `houses/*.json`; muốn hai bản giống nhau thì chép dữ liệu từ kho về các file này.
+Trên bản Claude, chỉ tài khoản chủ trang thấy nút cây bút ở màn hình chính và trong ba nhà. Nhập đúng mã (chủ trang tự đặt, `lock-39.js`) thì nút này mở bảng để sửa, thêm, xoá, tải ảnh; bấm **Save** là game dùng ngay. Dữ liệu nằm trong kho của trang Claude. Bản GitHub không có kho đó nên đọc `houses/*.json`; chép dữ liệu từ kho về các file này bằng `tools/sync-data.py`.
 
 ## Cấu trúc
 

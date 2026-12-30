@@ -1,140 +1,162 @@
 {
-  "milestones": [
-    {
-      "when": "2026",
-      "kind": "award",
-      "title": "Voodoo Game Jam Vietnam",
-      "text": "Our team was one of the 24 picked in Vietnam. We built Grind Shot, a casual puzzle game, in 36 hours with Voodoo mentors.",
-      "photos": [
-        "houses/img/grind-shot.webp",
-        "houses/img/voodoo-team.webp",
-        "houses/img/voodoo-crowd.webp"
-      ],
-      "link": "https://github.com/0sym1/Gamejam-Voodoo-2026"
-    },
-    {
-      "when": "January 2025",
-      "kind": "award",
-      "title": "1st place, Global Game Jam Vietnam",
-      "text": "Bubble Tea Go won the digital game category. Five of us made it from nothing in 36 hours.",
-      "photos": [
-        "houses/img/ggj2025-award.webp",
-        "houses/img/bubble-tea-go.webp",
-        "houses/img/ggj2025-crowd.webp"
-      ],
-      "link": ""
-    },
-    {
-      "when": "",
-      "kind": "role",
-      "title": "Head of Events, PTIT Programming Club",
-      "text": "",
-      "photos": [],
-      "link": ""
-    },
-    {
-      "when": "",
-      "kind": "work",
-      "title": "Work experience",
-      "text": "",
-      "photos": [],
-      "link": ""
-    }
-  ],
-  "projects": [
-    {
-      "name": "CardyClash",
-      "kind": "game",
-      "genre": "Online memory card duel",
-      "when": "Sep to Nov 2025",
-      "role": "",
-      "text": "Two players flip cards on the same table, ten seconds a turn. The server checks every pair, keeps the score and ranks everyone by cups.",
-      "learned": "A Unity client talking to its own game server: login, challenges, turns, match history and a live ranking.",
-      "tech": [
-        "Unity",
-        "C#",
-        "WebSocket",
-        "Client and server"
-      ],
-      "images": [
-        "houses/img/cardy-clash.webp"
-      ],
-      "video": "",
-      "github": "https://github.com/Tana-Tana/CardyClash"
-    },
-    {
-      "name": "Pikachu Origin",
-      "kind": "game",
-      "genre": "Tile-linking puzzle",
-      "when": "Jul to Aug 2025",
-      "role": "Solo",
-      "text": "The classic pair-linking game rebuilt from scratch, with hint, shuffle and freeze-time boosters.",
-      "learned": "Generating boards, finding a path between two tiles, and reusing objects through a pool.",
-      "tech": [
-        "Unity",
-        "C#",
-        "Pathfinding",
-        "Object pool"
-      ],
-      "images": [],
-      "video": "https://drive.google.com/file/d/1VniCjjKTxJwnoaAVixuNrdqtKLoP6-HV/view",
-      "github": "https://github.com/Tana-Tana/Pikachu_Origin"
-    },
-    {
-      "name": "Jump For Your Life",
-      "kind": "game",
-      "genre": "One-tap jumper",
-      "when": "Sep 2024 to Jan 2025",
-      "role": "Solo, with a mentor",
-      "text": "Silly animals hop up an endless tower. Some blocks speed up, some turn invisible, and later they do both.",
-      "learned": "Clean collisions and camera steps on every jump, and a block pool so the tower never runs out of memory.",
-      "tech": [
-        "Unity",
-        "C#",
-        "DOTween",
-        "Observer",
-        "Object pool"
-      ],
-      "images": [
-        "houses/img/jump-1.webp",
-        "houses/img/jump-2.webp",
-        "houses/img/jump-4.webp",
-        "houses/img/jump-3.webp"
-      ],
-      "video": "https://drive.google.com/file/d/14HkzJLLFyOYofbVNyIIsItOOaGDel9MO/view",
-      "github": "https://github.com/Tana-Tana/JumpForYourLife"
-    },
-    {
-      "name": "Pong",
-      "kind": "game",
-      "genre": "Arcade",
-      "when": "August 2024",
-      "role": "Solo",
-      "text": "The first arcade classic, against a computer player.",
-      "learned": "My second Unity project: physics, sound and a pausable game.",
-      "tech": [
-        "Unity",
-        "C#"
-      ],
-      "images": [],
-      "video": "https://drive.google.com/file/d/1nlHen3UP2c2rM1amu8PU3bk_5J58rEfZ/view",
-      "github": "https://github.com/Tana-Tana/PongGame"
-    },
-    {
-      "name": "Flappy Bird",
-      "kind": "game",
-      "genre": "Arcade",
-      "when": "July 2024",
-      "role": "Solo",
-      "text": "Where it all started: a remake of the famous one-button game.",
-      "learned": "My very first Unity project.",
-      "tech": [
-        "Unity",
-        "C#"
-      ],
-      "images": [],
-      "video": "",
-      "github": "https://github.com/Tana-Tana/FlappyBird"
-    }
-  ]
+ "milestones": [
+  {
+   "kind": "work",
+   "link": "https://www.facebook.com/abigamestudio",
+   "photos": [
+    "houses/img/up-763bffd165f8.jpg"
+   ],
+   "text": "Game Developer at ABI Game Studio. Develop mobile games in Unity and C#: build gameplay features, design levels, create tools that support level design and development, fix bugs and optimize performance on mobile devices.",
+   "title": "Work experience",
+   "when": "Jul 2025 to now"
+  },
+  {
+   "kind": "award",
+   "link": "https://github.com/0sym1/Gamejam-Voodoo-2026",
+   "photos": [
+    "houses/img/grind-shot.webp",
+    "houses/img/voodoo-team.webp",
+    "houses/img/voodoo-crowd.webp"
+   ],
+   "text": "Our team was one of the 24 picked in Vietnam. We built Grind Shot, a casual puzzle game, in 36 hours with Voodoo mentors.",
+   "title": "Voodoo Game Jam Vietnam",
+   "when": "January 2026"
+  },
+  {
+   "kind": "award",
+   "link": "https://github.com/Tana-Tana/GameJam2025",
+   "photos": [
+    "houses/img/ggj2025-award.webp",
+    "houses/img/bubble-tea-go.webp",
+    "houses/img/ggj2025-crowd.webp"
+   ],
+   "text": "Bubble Tea Go won the digital game category. Five of us made it from nothing in 36 hours.",
+   "title": "1st place, Global Game Jam Vietnam",
+   "when": "January 2025"
+  },
+  {
+   "kind": "work",
+   "link": "https://www.facebook.com/clubproptit",
+   "photos": [
+    "houses/img/up-376869e377f4.webp",
+    "houses/img/up-83100dc5deb5.webp",
+    "houses/img/up-4a158830385e.webp",
+    "houses/img/up-50810a324de0.webp",
+    "houses/img/up-68e031124204.webp",
+    "houses/img/up-ea00eed5d8de.webp"
+   ],
+   "text": "- Led the Events team: assigned tasks, tracked progress and supported team members.\n- Organized the club's internal activities and events, from concept and planning to execution.\n- Worked with other teams to prepare content, staffing and logistics.\n- Ran on-site coordination, resolved issues as they came up and held post-event reviews.",
+   "title": "Head of Events and Advisor, PTIT Programming Club",
+   "when": "Jan 2024 to Jan 2025"
+  }
+ ],
+ "projects": [
+  {
+   "genre": "Tower Defense",
+   "github": "",
+   "images": [],
+   "kind": "game",
+   "learned": "",
+   "name": "PVZ",
+   "role": "Solo",
+   "tech": [],
+   "text": "",
+   "video": "",
+   "when": ""
+  },
+  {
+   "genre": "Online memory card duel",
+   "github": "https://github.com/Tana-Tana/CardyClash",
+   "images": [
+    "houses/img/cardy-clash.webp"
+   ],
+   "kind": "game",
+   "learned": "A Unity client talking to its own game server: login, challenges, turns, match history and a live ranking.",
+   "name": "CardyClash",
+   "role": "Solo",
+   "tech": [
+    "Unity",
+    "C#",
+    "WebSocket",
+    "Client and server"
+   ],
+   "text": "Two players flip cards on the same table, ten seconds a turn. The server checks every pair, keeps the score and ranks everyone by cups.",
+   "video": "",
+   "when": "Sep to Nov 2025"
+  },
+  {
+   "genre": "Tile-linking puzzle",
+   "github": "https://github.com/Tana-Tana/Pikachu_Origin",
+   "images": [],
+   "kind": "game",
+   "learned": "Generating boards, finding a path between two tiles, and reusing objects through a pool.",
+   "name": "Pikachu Origin",
+   "role": "Solo",
+   "tech": [
+    "Unity",
+    "C#",
+    "Pathfinding",
+    "Object pool"
+   ],
+   "text": "The classic pair-linking game rebuilt from scratch, with hint, shuffle and freeze-time boosters.",
+   "video": "https://drive.google.com/file/d/1VniCjjKTxJwnoaAVixuNrdqtKLoP6-HV/view",
+   "when": "Jul to Aug 2025"
+  },
+  {
+   "genre": "One-tap jumper",
+   "github": "https://github.com/Tana-Tana/JumpForYourLife",
+   "images": [
+    "houses/img/jump-1.webp",
+    "houses/img/jump-2.webp",
+    "houses/img/jump-4.webp",
+    "houses/img/jump-3.webp"
+   ],
+   "kind": "game",
+   "learned": "Clean collisions and camera steps on every jump, and a block pool so the tower never runs out of memory.",
+   "name": "Jump For Your Life",
+   "role": "Solo",
+   "tech": [
+    "Unity",
+    "C#",
+    "DOTween",
+    "Observer",
+    "Object pool"
+   ],
+   "text": "Silly animals hop up an endless tower. Some blocks speed up, some turn invisible, and later they do both.",
+   "video": "https://drive.google.com/file/d/14HkzJLLFyOYofbVNyIIsItOOaGDel9MO/view",
+   "when": "Sep 2024 to Jan 2025"
+  },
+  {
+   "genre": "Arcade",
+   "github": "https://github.com/Tana-Tana/PongGame",
+   "images": [],
+   "kind": "game",
+   "learned": "My second Unity project: physics, sound and a pausable game.",
+   "name": "Pong",
+   "role": "Solo",
+   "tech": [
+    "Unity",
+    "C#"
+   ],
+   "text": "The first arcade classic, against a computer player.",
+   "video": "https://drive.google.com/file/d/1nlHen3UP2c2rM1amu8PU3bk_5J58rEfZ/view",
+   "when": "August 2024"
+  },
+  {
+   "genre": "Arcade",
+   "github": "https://github.com/Tana-Tana/FlappyBird",
+   "images": [],
+   "kind": "game",
+   "learned": "My very first Unity project.",
+   "name": "Flappy Bird",
+   "role": "Solo",
+   "tech": [
+    "Unity",
+    "C#"
+   ],
+   "text": "Where it all started: a remake of the famous one-button game.",
+   "video": "",
+   "when": "July 2024"
+  }
+ ]
 }

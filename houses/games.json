@@ -1,86 +1,104 @@
 {
-  "games": [
-    {
-      "name": "Tiny Swords ASL",
-      "genre": "Light RPG that teaches sign language",
-      "time": "",
-      "when": "2026",
-      "role": "",
-      "team": [],
-      "award": "",
-      "text": "Explore a pixel island and use real American Sign Language in front of the webcam to open gates and win fights. New signs open new parts of the map.",
-      "images": [
-        "houses/img/tiny-swords-map.webp"
-      ],
-      "video": "",
-      "store": "",
-      "github": "https://github.com/Tana-Tana/Tiny_Swords_ASL"
-    },
-    {
-      "name": "Jelly Mosaic",
-      "genre": "Puzzle",
-      "time": "",
-      "when": "2026",
-      "role": "",
-      "team": [],
-      "award": "",
-      "text": "",
-      "images": [],
-      "video": "",
-      "store": "",
-      "github": ""
-    },
-    {
-      "name": "Bubble Tea Go",
-      "genre": "Co-op puzzle platformer",
-      "time": "36 hours",
-      "when": "January 2025",
-      "role": "Developer",
-      "team": [
-        "Phan Thanh Tân",
-        "Lê Tuấn Ngọc",
-        "Nguyễn Thị Như Quỳnh",
-        "Đỗ Nhật Linh",
-        "Phùng Hải Yến"
-      ],
-      "award": "1st place, Global Game Jam Vietnam 2025",
-      "text": "One controller, two bubbles. Both move at the same time, so every step has to work for the pair of them.",
-      "images": [
-        "houses/img/bubble-tea-go.webp",
-        "houses/img/bubble-tea-go-play.webp"
-      ],
-      "video": "https://www.youtube.com/watch?v=DGzBlY79ixY",
-      "store": "",
-      "github": "https://github.com/Tana-Tana/GameJam2025"
-    },
-    {
-      "name": "Foodie Sizzle",
-      "genre": "Sorting puzzle",
-      "time": "",
-      "when": "2025",
-      "role": "Solo",
-      "team": [],
-      "award": "",
-      "note": "A personal remake made for practice, not the store version.",
-      "text": "Move skewers between the grills and serve matching ones before the clock runs out.",
-      "images": [],
-      "video": "https://drive.google.com/file/d/1OwfcI90wLeQMtdDdUng-AbqLxu5_QQZK/view",
-      "store": "",
-      "github": "https://github.com/Tana-Tana/Foodie_Sizzle_CodeOnly"
-    },
-    {
-      "name": "EggMagic",
-      "genre": "Merge puzzle",
-      "time": "",
-      "when": "2024 to 2025",
-      "role": "Solo",
-      "team": [],
-      "award": "",
-      "text": "Touching eggs of the same level melt into a stronger one while new eggs drop in from above. Fourteen levels of egg to discover.",
-      "images": [],
-      "video": "https://drive.google.com/file/d/1PizrZyEETXwn0XHcQj2weczyrynKCjTE/view",
-      "store": "",
-      "github": "https://github.com/Tana-Tana/EggMagic"
-    }
-  ]
+ "games": [
+  {
+   "award": "Achieved a score of 9.1/10 on the graduation project",
+   "genre": "Light RPG that teaches sign language",
+   "github": "https://github.com/Tana-Tana/Tiny_Swords_ASL",
+   "images": [
+    "houses/img/tiny-swords-map.webp",
+    "houses/img/up-f42e16d86949.webp",
+    "houses/img/up-0a014112c981.webp",
+    "houses/img/up-6bb9b17cf4b4.webp",
+    "houses/img/up-9d0393fdaaa9.webp",
+    "houses/img/up-64b960241bb1.webp"
+   ],
+   "name": "Tiny Swords ASL",
+   "note": "AI (Computer Vision, ML) + Game",
+   "role": "AI Trainer, Game Developer, GD",
+   "store": "",
+   "team": [
+    "Nguyễn Thị Như Quỳnh"
+   ],
+   "text": "Explore a pixel island and use real American Sign Language in front of the webcam to open gates and win fights. New signs open new parts of the map.",
+   "time": "3 months",
+   "video": "https://drive.google.com/file/d/1m67VBGBOovNKjW7gUz0cRB6l-TPK8QMw/view?usp=drive_link",
+   "when": "Sep 2026 to Dec 2026"
+  },
+  {
+   "award": "",
+   "genre": "Puzzle",
+   "github": "",
+   "images": [
+    "houses/img/up-a4403b9b2ce7.webp",
+    "houses/img/up-0f9efbc78ac3.webp",
+    "houses/img/up-d73a7c5d1e69.webp",
+    "houses/img/up-da93c2262029.webp"
+   ],
+   "name": "Jelly Mosaic",
+   "note": "Voodoo Competition",
+   "role": "Developer, GD",
+   "store": "https://play.google.com/store/apps/details?id=com.promici.jellymosaic&pcampaignid=web_share",
+   "team": [
+    "Lê Tuấn Ngọc",
+    "Nguyễn Thị Như Quỳnh",
+    "Vũ Thanh Ngân",
+    "Vũ Trà My"
+   ],
+   "text": "Jelly Mosaic is a casual puzzle game for Android about finding the right path. You guide a colorful jelly around the board, and every tile it crosses fills with color. Plan each move, cover the whole board and the mosaic comes together.\n\nThe rules take seconds to learn, but the levels soon ask you to think several steps ahead. Each one is short enough for a quick break.",
+   "time": "1 months",
+   "video": "https://www.youtube.com/shorts/WSh4BTPmzw8",
+   "when": "2026"
+  },
+  {
+   "award": "1st place, Global Game Jam Vietnam 2025",
+   "genre": "Co-op puzzle platformer",
+   "github": "https://github.com/Tana-Tana/GameJam2025",
+   "images": [
+    "houses/img/bubble-tea-go.webp",
+    "houses/img/bubble-tea-go-play.webp"
+   ],
+   "name": "Bubble Tea Go",
+   "role": "Developer, GD",
+   "store": "",
+   "team": [
+    "Lê Tuấn Ngọc",
+    "Nguyễn Thị Như Quỳnh",
+    "Đỗ Nhật Linh",
+    "Phùng Hải Yến"
+   ],
+   "text": "One controller, two bubbles. Both move at the same time, so every step has to work for the pair of them.",
+   "time": "36 hours",
+   "video": "https://www.youtube.com/watch?v=DGzBlY79ixY",
+   "when": "January 2025"
+  },
+  {
+   "award": "",
+   "genre": "Sorting puzzle",
+   "github": "https://github.com/Tana-Tana/Foodie_Sizzle_CodeOnly",
+   "images": [],
+   "name": "Foodie Sizzle",
+   "note": "A personal remake made for practice, not the store version.",
+   "role": "Solo",
+   "store": "",
+   "team": [],
+   "text": "Move skewers between the grills and serve matching ones before the clock runs out.",
+   "time": "1 months",
+   "video": "https://drive.google.com/file/d/1OwfcI90wLeQMtdDdUng-AbqLxu5_QQZK/view",
+   "when": "2025"
+  },
+  {
+   "award": "",
+   "genre": "Merge puzzle",
+   "github": "https://github.com/Tana-Tana/EggMagic",
+   "images": [],
+   "name": "EggMagic",
+   "role": "Solo",
+   "store": "",
+   "team": [],
+   "text": "Touching eggs of the same level melt into a stronger one while new eggs drop in from above. Fourteen levels of egg to discover.",
+   "time": "1 months",
+   "video": "https://drive.google.com/file/d/1PizrZyEETXwn0XHcQj2weczyrynKCjTE/view",
+   "when": "2024"
+  }
+ ]
 }
