@@ -540,7 +540,7 @@ const R = .52;
 /* side push and floor height for a body standing at p; returns the highest solid underfoot */
 function touchSolids(p, rad, h) {
   let top = land(p.x, p.z) ? 0 : -99, on = null, hit = 0;
-  for (const s of decks) { const y = s.y1 * clamp((s.r + .3 - hypot(p.x - s.x, p.z - s.z)) / .4, 0, 1); if (y > top && p.y > y - .38) top = y; }
+  if (top === 0) for (const s of decks) { const y = s.y1 * clamp((s.r + .3 - hypot(p.x - s.x, p.z - s.z)) / .4, 0, 1); if (y > top && p.y > y - .38) top = y; }
   for (const s of solids) {
     const dx = p.x - s.x, dz = p.z - s.z; let nx, nz, pen, inside;
     if (s.r) { const d = hypot(dx, dz) || .001; if (d > s.r + rad) continue; nx = dx / d; nz = dz / d; pen = s.r + rad - d; inside = d < s.r + rad * .35; }
