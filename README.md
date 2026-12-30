@@ -26,7 +26,7 @@ Trên bản Claude, chỉ tài khoản chủ trang thấy nút cây bút ở mà
 - `houses-40.js`, `houses-40.css`: giao diện bên trong ba nhà
 - `store-39.js`: chọn nguồn dữ liệu cho ba nhà (kho của Claude hoặc `houses/*.json`). `edit-39.js`, `edit-39.css`: bảng dữ liệu
 - `site.json`: tên, họ tên đầy đủ, giới thiệu, số điện thoại, email, link
-- `yard-40.js`: sân chơi; `data-38.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
+- `yard-41.js`: sân chơi; `data-38.js`: đọc nội dung (số trong tên file tăng mỗi lần cập nhật để trình duyệt không dùng bản cũ); `golden.glb`: chú chó
 - `lib/`: three.js 0.186.1 (giấy phép MIT)
 
 Mọi dữ liệu (chú chó, nhạc, âm thanh, font, thư viện, bài viết, game) nằm trong repo này; trang không gọi máy chủ nào khác.
@@ -35,4 +35,4 @@ Mọi dữ liệu (chú chó, nhạc, âm thanh, font, thư viện, bài viết,
 
 `python3 -m http.server` rồi mở `http://localhost:8000`.
 - `lovely-garden.mp3`: nhạc nền, "Lovely Garden" của kawaiiwork (file do chủ trang cung cấp)
-- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-40.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
+- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-41.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
