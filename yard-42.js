@@ -86,6 +86,8 @@ const boneGeo = (L, r) => { const g = [new THREE.CapsuleGeometry(r * .62, L, 8, 
 /* ---------- solids: circles and boxes with a flat top ---------- */
 const solids = [];
 const cyl = (x, z, r, y1, o = {}) => (solids.push(Object.assign({ x, z, r, y0: -9, y1, dx: 0, dz: 0, dy: 0 }, o)), solids.at(-1));
+/* low round floors that are only stood on, never bumped into; the edge is a short slope so a step up is smooth */
+const decks = [], deck = (x, z, r, y1) => decks.push({ x, z, r, y1, dx: 0, dz: 0 });
 const box = (x, z, hx, hz, y1, rot = 0, o = {}) => (solids.push(Object.assign({ x, z, hx, hz, rot, y0: -9, y1, dx: 0, dz: 0, dy: 0 }, o)), solids.at(-1));
 
 /* ---------- the island ---------- */
@@ -147,7 +149,7 @@ function house(p) {
     by = 4.55; bz = 3.35; dz = 3; hx = hz = 2.7; top = 8; }
   add(new THREE.ExtrudeGeometry(arch(1.36, 2.75), { depth: .3, bevelSize: .16, bevelThickness: .14, bevelSegments: 6, curveSegments: 28 }), p.id === 'games' ? gold : main, 0, .24, dz, g); const glow = swirl(p.c), d = add(new THREE.ShapeGeometry(arch(1.14, 2.52), 30), glow, 0, .28, dz + .47, g, false); d.name = 'door';
   const board = new THREE.Group(), W = p.id === 'games' ? 5.1 : 3.9; board.position.set(0, by, bz); g.add(board); add(plate(W, 1.42, .3, .25), p.id === 'games' ? cream : main, 0, 0, 0, board); const f = add(new THREE.PlaneGeometry(W - .5, (W - .5) * .29), toon({ map: sign(p.name), emissive: 0x4a4238 }), 0, 0, .156, board, false); f.renderOrder = 1;
-  box(p.x, p.z, hx, hz, top, p.a); return { ...p, glow, g, board, by, k: 0, fx: p.x - sin(p.a) * 5, fz: p.z - cos(p.a) * 5 };
+  deck(p.x - sin(p.a) * .3, p.z - cos(p.a) * .3, 5.3, .24); box(p.x, p.z, hx, hz, top, p.a); return { ...p, glow, g, board, by, k: 0, fx: p.x - sin(p.a) * 5, fz: p.z - cos(p.a) * 5 };
 }
 
 prog(0.35, 1500); await breathe();
@@ -201,13 +203,13 @@ const group = (x, z, ry) => { const g = new THREE.Group(); g.position.set(x, 0, 
 for (const z of ZONES) { for (let d = 9.6, k = 0; d < z.d - (z.id === 'games' ? 10.6 : z.id === 'play' ? 9.6 : 7); d += 1.9, k++) { const o = (k % 2 ? .42 : -.42) + sin(d * .3 + z.x) * .7, m = add(lump(.55, .07, 1.6, d), V(k % 2 ? z.c : C.white), z.ux * d - z.uz * o, .02, z.uz * d + z.ux * o, scene, false); m.scale.set(1, .16, .82); m.rotation.y = d; } }
 const DATA = await DATA_P, { site: SITE, posts: POSTS } = DATA; await within(document.fonts?.load('700 40px Fredoka'), 1200);
 /* blog: a news stand with the latest titles, a stack of books and a pencil */
-{ const z = ZONES[1], g = group(z.x, z.z, atan2(-z.ux, -z.uz)); add(puck(5.2, .16, .07), V(0x4c78bd), 0, 0, 0, g); for (const s of [-1, 1]) add(new THREE.CapsuleGeometry(.26, 5, 8, 18), V(C.white), s * 3.3, 2.6, -.2, g); add(plate(7.5, 4.6, .5, .5), V(z.c), 0, 3.5, 0, g);
+{ const z = ZONES[1], g = group(z.x, z.z, atan2(-z.ux, -z.uz)); add(puck(5.2, .16, .07), V(0x4c78bd), 0, 0, 0, g); deck(z.x, z.z, 5.2, .16); for (const s of [-1, 1]) add(new THREE.CapsuleGeometry(.26, 5, 8, 18), V(C.white), s * 3.3, 2.6, -.2, g); add(plate(7.5, 4.6, .5, .5), V(z.c), 0, 3.5, 0, g);
   const f = face(6.8, 3.9, 128, (q, w, h) => { q.fillStyle = '#fff8ea'; q.fillRect(0, 0, w, h); q.fillStyle = '#3a1f4d'; q.textAlign = 'left'; q.font = FONT(700, .62); q.fillText('Latest posts', .35, .55); if (!POSTS.length) { q.font = FONT(500, .36); q.fillStyle = '#6a4f7c'; q.fillText('The first post is on its way.', .35, 1.45); for (let i = 0; i < 3; i++) { q.fillStyle = ['#d8e3ff', '#ffe3c9', '#ffd6e2'][i]; q.beginPath(); q.roundRect(.35 + i * 2.08, 2.0, 1.92, 1.5, .2); q.fill(); } } POSTS.slice(0, 4).forEach((p, i) => { const y = 1.35 + i * .68; q.fillStyle = ['#2f6bff', '#ff7a2b', '#f0386b', '#16a34a'][i]; q.beginPath(); q.arc(.52, y, .15, 0, TAU); q.fill(); q.fillStyle = '#3a1f4d'; q.font = FONT(600, .38); let t = p.title; while (q.measureText(t).width > 5.6) t = t.slice(0, -2); q.fillText(t === p.title ? t : t.trim() + '…', .85, y); }); }); f.position.set(0, 3.5, .26); g.add(f);
   for (const s of [-1, 1]) add(new THREE.CapsuleGeometry(.42, 3.2, 8, 20).rotateZ(PI / 2), V(s > 0 ? C.white : C.blue), s * 1.95, 5.95, 0, g);
   [[C.pink, 0], [C.gold, .3], [C.teal, -.2]].forEach(([c, r], i) => { const b = add(rbox(1.9, .42, 1.35, .12), V(c), 4.1, .4 + i * .44, 1.1, g); b.rotation.y = r; add(rbox(1.76, .28, 1.3, .04), V(C.white, .8), .06, 0, .06, b); });
   const p = new THREE.Group(); p.position.set(-4.3, 2.3, .7); p.rotation.z = .22; g.add(p); add(new THREE.CylinderGeometry(.34, .34, 3.4, 6), V(C.gold), 0, 0, 0, p); add(new THREE.CylinderGeometry(.34, .06, .8, 6), V(0xf6d9a8), 0, -2.1, 0, p); add(new THREE.CylinderGeometry(.36, .36, .3, 20), V(C.white), 0, 1.8, 0, p); add(new THREE.SphereGeometry(.36, 20, 14), V(C.pink), 0, 2.02, 0, p); box(z.x, z.z, 3.8, .5, 6, g.rotation.y + 0); z.fx = z.x - z.ux * 3; z.fz = z.z - z.uz * 3; }
 /* contact: a giant mailbox and a name card */
-let flag; { const z = ZONES[2], g = group(z.x, z.z, atan2(-z.ux, -z.uz)); add(puck(5.2, .16, .07), V(0xcb5a74), 0, 0, 0, g); for (const s of [-1, 1]) add(new THREE.CapsuleGeometry(.24, 4, 8, 18), V(C.white), 1.4 + s * 2.2, 2.1, -.2, g); add(plate(5.6, 3.7, .5, .5), V(z.c), 1.4, 3, 0, g);
+let flag; { const z = ZONES[2], g = group(z.x, z.z, atan2(-z.ux, -z.uz)); add(puck(5.2, .16, .07), V(0xcb5a74), 0, 0, 0, g); deck(z.x, z.z, 5.2, .16); for (const s of [-1, 1]) add(new THREE.CapsuleGeometry(.24, 4, 8, 18), V(C.white), 1.4 + s * 2.2, 2.1, -.2, g); add(plate(5.6, 3.7, .5, .5), V(z.c), 1.4, 3, 0, g);
   const f = face(4.9, 3, 150, (q, w, h) => { q.fillStyle = '#fff8ea'; q.fillRect(0, 0, w, h); q.textAlign = 'left'; q.fillStyle = '#3a1f4d'; fit(q, "Hi, I'm " + SITE.name, w - .7, 700, .74); q.fillText("Hi, I'm " + SITE.name, .35, .6); q.fillStyle = z.css; fit(q, SITE.role || '', w - .7, 600, .44); q.fillText(SITE.role || '', .35, 1.22); q.fillStyle = '#6a4f7c'; q.font = FONT(500, .33); wrap(q, "Come closer and press E to say hello.", .35, 1.9, w - .7, .45, 2); }); f.position.set(1.4, 3, .26); g.add(f);
   const m = new THREE.Group(); m.position.set(-3.1, 0, .4); g.add(m); add(new THREE.CapsuleGeometry(.26, 1.6, 8, 18), V(0xb8733a, .6), 0, .9, 0, m); const b = new THREE.ExtrudeGeometry(arch(.95, 1.75), { depth: 2, bevelSize: .16, bevelThickness: .16, bevelSegments: 6, curveSegments: 24 }); add(b, V(C.blue), 0, 1.9, -1.2, m); add(new THREE.ExtrudeGeometry(arch(.74, 1.42), { depth: .08, bevelSize: .06, bevelThickness: .05, bevelSegments: 3, curveSegments: 24 }), V(0x4874bb), 0, 2.02, .92, m); add(rbox(.95, .62, .12, .05), V(C.white), .12, 2.55, 1.2, m).rotation.z = -.12; add(new THREE.SphereGeometry(.12, 14, 10), V(C.red), .12, 2.53, 1.28, m); flag = new THREE.Group(); flag.position.set(1.18, 2.7, -.2); m.add(flag); add(rbox(.12, 1.3, .16, .05), V(C.red), 0, .6, 0, flag); add(rbox(.12, .5, .7, .06), V(C.red), 0, 1.1, .3, flag);
   box(g.position.x + cos(g.rotation.y) * 1.4, g.position.z - sin(g.rotation.y) * 1.4, 2.7, .5, 5, g.rotation.y); cyl(g.position.x + cos(g.rotation.y) * -3.1 + sin(g.rotation.y) * .2, g.position.z + sin(g.rotation.y) * 3.1 + cos(g.rotation.y) * .2, 1.4, 3.7); z.fx = z.x - z.ux * 3; z.fz = z.z - z.uz * 3; }
@@ -537,6 +539,7 @@ const R = .52;
 /* side push and floor height for a body standing at p; returns the highest solid underfoot */
 function touchSolids(p, rad, h) {
   let top = land(p.x, p.z) ? 0 : -99, on = null, hit = 0;
+  for (const s of decks) { const y = s.y1 * clamp((s.r + .3 - hypot(p.x - s.x, p.z - s.z)) / .4, 0, 1); if (y > top && p.y > y - .38) top = y; }
   for (const s of solids) {
     const dx = p.x - s.x, dz = p.z - s.z; let nx, nz, pen, inside;
     if (s.r) { const d = hypot(dx, dz) || .001; if (d > s.r + rad) continue; nx = dx / d; nz = dz / d; pen = s.r + rad - d; inside = d < s.r + rad * .35; }
