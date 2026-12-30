@@ -1,7 +1,7 @@
 /* Inside the three houses. Loaded the first time somebody opens a door, so the yard itself stays light.
-   Content comes from the live store (store-38.js) or, without one, from houses/journey.json, houses/games.json and houses/ideas.json. */
+   Content comes from the live store (store-39.js) or, without one, from houses/journey.json, houses/games.json and houses/ideas.json. */
 import { esc, safe } from './data-38.js';
-import { house, state } from './store-38.js';
+import { house, state } from './store-39.js';
 const $ = i => document.getElementById(i), { min, max, abs } = Math, clamp = (v, a, b) => max(a, min(b, v));
 const NAMES = [['journey', 'Journey'], ['games', 'Games'], ['ideas', 'Ideas']];
 const cache = {}, get = async id => await house(id) || file(id), file = id => cache[id] ??= fetch(`./houses/${id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => { cache[id] = null; return {}; });

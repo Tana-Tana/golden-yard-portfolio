@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from './lib/GLTFLoader.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
 import { load, md, esc, safe } from './data-38.js';
-import * as store from './store-38.js';
+import * as store from './store-39.js';
 
 const $ = id => document.getElementById(id), { sin, cos, abs, min, max, hypot, atan2, PI, random, floor } = Math, TAU = PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (k, dt) => 1 - Math.exp(-dt * k), rnd = (a, b) => a + random() * (b - a);
@@ -509,7 +509,7 @@ function close() { SFX.close(); const c = $('card'); c.classList.add('bye'); set
 $('x').onclick = close; $('card').onclick = e => { if (e.target === $('card')) return close(); const p = e.target.closest('[data-post]'); if (p) readPost(p.dataset.post); if (e.target.closest('[data-list]')) openBlog(); };
 const day = d => { const m = d.match(/^(\d+)-(\d+)-(\d+)$/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 /* ---------- inside a house: its own file, fetched when a door is first opened (or a moment after the yard is up) ---------- */
-const rooms = { mod: null, on: false, full: false, busy: false, playing: false, x: 0, y: 0 }; const loadRooms = () => rooms.mod ??= import('./houses-38.js').catch(e => { rooms.mod = null; throw e; });
+const rooms = { mod: null, on: false, full: false, busy: false, playing: false, x: 0, y: 0 }; const loadRooms = () => rooms.mod ??= import('./houses-39.js').catch(e => { rooms.mod = null; throw e; });
 const HOOKS = { play: (...a) => play(...a), playing: v => { rooms.playing = v; } };
 async function enterHouse(id, k) { if (rooms.on || rooms.busy) return; rooms.busy = true; if (mode !== 'card') back = mode; if (mode === 'title') { back = 'title'; } mode = 'card'; setWheel(false); coach(false); if (helpOn) help(false); for (const q in keys) delete keys[q]; me.hold = false; me.v.set(0, 0, 0); $('near').hidden = $('throw').hidden = true; said = ''; near = null; SFX.boing();
   VA.set(0, 1.6, 3.4); k ? k.g.localToWorld(VA).project(cam) : VA.set(0, 0, 0); rooms.x = clamp((VA.x * .5 + .5) * innerWidth, 0, innerWidth); rooms.y = clamp((.5 - VA.y * .5) * innerHeight, 0, innerHeight);
@@ -517,7 +517,7 @@ async function enterHouse(id, k) { if (rooms.on || rooms.busy) return; rooms.bus
 async function leaveHouse() { const m = await rooms.mod; if (!rooms.on || rooms.busy || m.back()) return; rooms.busy = true; rooms.full = rooms.playing = false; SFX.close(); await m.leave(rooms.x, rooms.y); rooms.on = rooms.busy = false; mode = back; canvas.focus({ preventScroll: true }); }
 $('out').onclick = () => leaveHouse();
 /* ---------- the owner's data desk: a button nobody else sees ---------- */
-let deskOn = false; async function openDesk() { if (deskOn || !store.state.mayEdit || rooms.busy) return; deskOn = true; try { const m = await import('./edit-38.js'), was = rooms.full; if (helpOn) help(false); m.open(async () => { deskOn = false; rooms.full = was; if (rooms.on) (await rooms.mod).refresh(); }); rooms.full = true; } catch (e) { deskOn = false; console.warn(e); } }
+let deskOn = false; async function openDesk() { if (deskOn || !store.state.mayEdit || rooms.busy) return; deskOn = true; try { const m = await import('./edit-39.js'), was = rooms.full; if (helpOn) help(false); m.open(async () => { deskOn = false; rooms.full = was; if (rooms.on) (await rooms.mod).refresh(); }); rooms.full = true; } catch (e) { deskOn = false; console.warn(e); } }
 $('edit').onclick = $('roomEdit').onclick = openDesk; store.onChange(() => { $('edit').hidden = !store.state.mayEdit; }); store.start().catch(() => 0);
 
 function openBlog() { SFX.open(); panel(ZONES[1].css, `<h2>Blog</h2>${POSTS.length ? POSTS.map(p => `<button class="post" data-post="${esc(p.slug)}"><b>${esc(p.title)}</b><small>${day(p.date)}</small><span>${esc(p.short)}</span></button>`).join('') : `<p>The first post is on its way. Notes about making games will show up here.</p>`}`, POSTS.length > 0); }

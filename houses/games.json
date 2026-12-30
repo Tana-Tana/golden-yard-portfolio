@@ -1,29 +1,6 @@
 {
   "games": [
     {
-      "name": "Bubble Tea Go",
-      "genre": "Co-op puzzle platformer",
-      "time": "36 hours",
-      "when": "January 2025",
-      "role": "Developer",
-      "team": [
-        "Phan Thanh Tân",
-        "Lê Tuấn Ngọc",
-        "Nguyễn Thị Như Quỳnh",
-        "Đỗ Nhật Linh",
-        "Phùng Hải Yến"
-      ],
-      "award": "1st place, Global Game Jam Vietnam 2025",
-      "text": "One controller, two bubbles. Both move at the same time, so every step has to work for the pair of them.",
-      "images": [
-        "houses/img/bubble-tea-go.webp",
-        "houses/img/bubble-tea-go-play.webp"
-      ],
-      "video": "https://www.youtube.com/watch?v=DGzBlY79ixY",
-      "store": "https://osymi.itch.io/bubble-tea-go",
-      "github": "https://github.com/Tana-Tana/GameJam2025"
-    },
-    {
       "name": "Tiny Swords ASL",
       "genre": "Light RPG that teaches sign language",
       "time": "",
@@ -54,18 +31,27 @@
       "github": ""
     },
     {
-      "name": "EggMagic",
-      "genre": "Merge puzzle",
-      "time": "",
-      "when": "2024 to 2025",
-      "role": "Solo",
-      "team": [],
-      "award": "",
-      "text": "Touching eggs of the same level melt into a stronger one while new eggs drop in from above. Fourteen levels of egg to discover.",
-      "images": [],
-      "video": "https://drive.google.com/file/d/1PizrZyEETXwn0XHcQj2weczyrynKCjTE/view",
+      "name": "Bubble Tea Go",
+      "genre": "Co-op puzzle platformer",
+      "time": "36 hours",
+      "when": "January 2025",
+      "role": "Developer",
+      "team": [
+        "Phan Thanh Tân",
+        "Lê Tuấn Ngọc",
+        "Nguyễn Thị Như Quỳnh",
+        "Đỗ Nhật Linh",
+        "Phùng Hải Yến"
+      ],
+      "award": "1st place, Global Game Jam Vietnam 2025",
+      "text": "One controller, two bubbles. Both move at the same time, so every step has to work for the pair of them.",
+      "images": [
+        "houses/img/bubble-tea-go.webp",
+        "houses/img/bubble-tea-go-play.webp"
+      ],
+      "video": "https://www.youtube.com/watch?v=DGzBlY79ixY",
       "store": "",
-      "github": "https://github.com/Tana-Tana/EggMagic"
+      "github": "https://github.com/Tana-Tana/GameJam2025"
     },
     {
       "name": "Foodie Sizzle",
@@ -81,6 +67,20 @@
       "video": "https://drive.google.com/file/d/1OwfcI90wLeQMtdDdUng-AbqLxu5_QQZK/view",
       "store": "",
       "github": "https://github.com/Tana-Tana/Foodie_Sizzle_CodeOnly"
+    },
+    {
+      "name": "EggMagic",
+      "genre": "Merge puzzle",
+      "time": "",
+      "when": "2024 to 2025",
+      "role": "Solo",
+      "team": [],
+      "award": "",
+      "text": "Touching eggs of the same level melt into a stronger one while new eggs drop in from above. Fourteen levels of egg to discover.",
+      "images": [],
+      "video": "https://drive.google.com/file/d/1PizrZyEETXwn0XHcQj2weczyrynKCjTE/view",
+      "store": "",
+      "github": "https://github.com/Tana-Tana/EggMagic"
     }
   ]
 }
