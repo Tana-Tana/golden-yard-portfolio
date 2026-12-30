@@ -3,6 +3,7 @@ import { GLTFLoader } from './lib/GLTFLoader.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
 import { load, md, esc, safe } from './data-38.js';
 import * as store from './store-39.js';
+import { begin as syncButton } from './sync-43.js';
 
 const $ = id => document.getElementById(id), { sin, cos, abs, min, max, hypot, atan2, PI, random, floor } = Math, TAU = PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (k, dt) => 1 - Math.exp(-dt * k), rnd = (a, b) => a + random() * (b - a);
@@ -521,7 +522,7 @@ async function leaveHouse() { const m = await rooms.mod; if (!rooms.on || rooms.
 $('out').onclick = () => leaveHouse();
 /* ---------- the owner's data desk: a button nobody else sees ---------- */
 let deskOn = false; async function openDesk() { if (deskOn || !store.state.mayEdit || rooms.busy) return; deskOn = true; try { const m = await import('./edit-39.js'), was = rooms.full; if (helpOn) help(false); m.open(async () => { deskOn = false; rooms.full = was; if (rooms.on) (await rooms.mod).refresh(); }); rooms.full = true; } catch (e) { deskOn = false; console.warn(e); } }
-$('edit').onclick = $('roomEdit').onclick = openDesk; store.onChange(() => { $('edit').hidden = !store.state.mayEdit; }); store.start().catch(() => 0);
+$('edit').onclick = $('roomEdit').onclick = openDesk; store.onChange(() => { $('edit').hidden = !store.state.mayEdit; }); syncButton(); store.start().catch(() => 0);
 
 function openBlog() { SFX.open(); panel(ZONES[1].css, `<h2>Blog</h2>${POSTS.length ? POSTS.map(p => `<button class="post" data-post="${esc(p.slug)}"><b>${esc(p.title)}</b><small>${day(p.date)}</small><span>${esc(p.short)}</span></button>`).join('') : `<p>The first post is on its way. Notes about making games will show up here.</p>`}`, POSTS.length > 0); }
 function readPost(slug) { const p = POSTS.find(p => p.slug === slug); if (!p) return; panel(ZONES[1].css, `<article><h2>${esc(p.title)}</h2><p class="tag">${day(p.date)}</p>${md(p.body)}</article><div class="row"><button data-list>All posts</button></div>`, true); try { history.replaceState(null, '', '#post-' + p.slug); } catch { } }
