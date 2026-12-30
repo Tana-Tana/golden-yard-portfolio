@@ -1,9 +1,10 @@
 /* Inside the three houses. Loaded the first time somebody opens a door, so the yard itself stays light.
-   Content lives in houses/journey.json, houses/games.json and houses/ideas.json. */
-import { esc, safe } from './data-32.js';
+   Content comes from the live store (store-38.js) or, without one, from houses/journey.json, houses/games.json and houses/ideas.json. */
+import { esc, safe } from './data-38.js';
+import { house, state } from './store-38.js';
 const $ = i => document.getElementById(i), { min, max, abs } = Math, clamp = (v, a, b) => max(a, min(b, v));
 const NAMES = [['journey', 'Journey'], ['games', 'Games'], ['ideas', 'Ideas']];
-const cache = {}, get = id => cache[id] ??= fetch(`./houses/${id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => { cache[id] = null; return {}; });
+const cache = {}, get = async id => await house(id) || file(id), file = id => cache[id] ??= fetch(`./houses/${id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => { cache[id] = null; return {}; });
 const room = $('room'), main = $('roomMain'); let H, cur = '', undo = [], stopView = () => { };
 const pic = (src, alt = '') => { const u = safe(src, 1); return u ? `<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy" draggable="false">` : ''; };
 /* no picture yet: a painted cover with the name on it */
@@ -53,7 +54,7 @@ function ideas(d) {
   const cv = $('stars'), q = cv.getContext('2d'), S = Array.from({ length: 260 }, () => [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * .95 + .05, Math.random()]);
   const size = () => { const r = min(2, devicePixelRatio || 1); cv.width = innerWidth * r; cv.height = innerHeight * r; }; size(); addEventListener('resize', size);
   const step = () => max(210, min(400, innerWidth * .3)) * (innerWidth < 640 ? 1.15 : 1);
-  const buttons = () => { const g = G[to], c = C[to], f = c.classList.contains('turned'); $('keys').innerHTML = `${safe(g.play, 1) && /\.html$/.test(g.play) ? '<button class="btn hot" id="playIt">▶ Play</button>' : ''}${list(g.how).length ? `<button class="btn" id="turn">${f ? 'About' : 'How to play'}</button>` : ''}${g.next ? '<span>Slide to explore</span>' : ''}`; };
+  const buttons = () => { const g = G[to], c = C[to], f = c.classList.contains('turned'); $('keys').innerHTML = `${safe(g.play, 1) && /\.html$/.test(g.play) ? '<button class="btn hot" id="playIt">▶ Play</button>' : link(g.play, 'Open the game', 1)}${list(g.how).length ? `<button class="btn" id="turn">${f ? 'About' : 'How to play'}</button>` : ''}${g.next ? '<span>Slide to explore</span>' : ''}`; };
   const go = (i, quiet) => { i = clamp(i, 0, G.length - 1); if (i !== to) { C[to].classList.remove('turned'); to = i; if (!quiet) H.play('soft', .5, 1.5); } C.forEach((c, k) => c.toggleAttribute('inert', k !== to)); buttons(); };
   const turn = () => { C[to].classList.toggle('turned'); H.play('tap', .8, 1.1); buttons(); };
   const start = () => { const g = G[to]; if (/^play\/[\w./-]+\.html$/.test(g.play || '') && !g.play.includes('..')) playGame(g, C[to]); };
@@ -85,9 +86,10 @@ function playGame(g, card) { const r = card.getBoundingClientRect(); H.play('goo
 room.addEventListener('click', e => { const v = e.target.closest('[data-video]'); if (v) video(v.dataset.video); const t = e.target.closest('[data-house]'); if (t && t.dataset.house !== cur) { H.play('tap', 1); view(t.dataset.house); } });
 
 /* ---------- coming in, moving between houses, going out ---------- */
-async function view(id, part) { stopView(); stopView = () => { }; while (undo.length) undo.at(-1)(); cur = id; room.className = id; main.onclick = null; main.innerHTML = ''; $('roomTabs').innerHTML = NAMES.map(([k, n]) => `<button data-house="${k}"${k === id ? ' aria-current="page"' : ''}>${n}</button>`).join(''); try { history.replaceState(null, '', '#' + id); } catch { } const d = await get(id); if (cur !== id) return; ({ journey, games, ideas })[id](d || {}, part); }
+async function view(id, part) { stopView(); stopView = () => { }; while (undo.length) undo.at(-1)(); cur = id; room.className = id; main.onclick = null; main.innerHTML = ''; $('roomTabs').innerHTML = NAMES.map(([k, n]) => `<button data-house="${k}"${k === id ? ' aria-current="page"' : ''}>${n}</button>`).join(''); $('roomEdit').hidden = !state.mayEdit; try { history.replaceState(null, '', '#' + id); } catch { } const d = await get(id); if (cur !== id) return; ({ journey, games, ideas })[id](d || {}, part); }
 export async function enter(id, x, y, hooks) { H = hooks; room.hidden = false; await view(id); const R = Math.hypot(max(x, innerWidth - x), max(y, innerHeight - y)); $('out').focus({ preventScroll: true });
   return room.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 620, easing: 'cubic-bezier(.5,.05,.25,1)' }).finished.catch(() => 0); }
 export async function leave(x, y) { stopView(); stopView = () => { }; cur = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch { } const R = Math.hypot(max(x, innerWidth - x), max(y, innerHeight - y)); await room.animate([{ clipPath: `circle(${R}px at ${x}px ${y}px)` }, { clipPath: `circle(0px at ${x}px ${y}px)` }], { duration: 460, easing: 'cubic-bezier(.6,0,.6,1)', fill: 'forwards' }).finished.catch(() => 0); room.hidden = true; main.innerHTML = ''; for (const a of room.getAnimations()) a.cancel(); }
+export const refresh = () => cur && view(cur);
 /* Escape or the back button: closes what is on top first; false means it is time to leave the house */
 export const back = () => { if (!undo.length) return false; undo.at(-1)(); return true; };

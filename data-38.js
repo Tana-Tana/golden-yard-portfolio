@@ -1,6 +1,6 @@
 /* Content loading and a small, safe Markdown reader. Shared by the yard and the writing desk (write.html). */
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-export const safe = (u, img) => { u = String(u ?? '').trim(); if (/^https:\/\//i.test(u) || (!img && /^mailto:[^\s]+@[^\s]+$/i.test(u))) return u; return img && /^[\w][\w./-]*$/.test(u) && !u.includes('..') ? './' + u : ''; };
+export const safe = (u, img) => { u = String(u ?? '').trim(); if (/^https:\/\//i.test(u) || (!img && /^mailto:[^\s]+@[^\s]+$/i.test(u))) return u; if (img && /^\/_blob\/[\w-]+$/.test(u)) return u; /* a picture uploaded in the data desk */ return img && /^[\w][\w./-]*$/.test(u) && !u.includes('..') ? './' + u : ''; };
 const inline = s => { const keep = [], hold = h => `\u0001${keep.push(h) - 1}\u0001`;
   s = s.replace(/\u0001/g, '').replace(/`([^`]+)`/g, (_, c) => hold(`<code>${esc(c)}</code>`)).replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => safe(u, 1) ? hold(`<img src="${esc(safe(u, 1))}" alt="${esc(a)}" loading="lazy">`) : m).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => safe(u) ? hold(`<a href="${esc(safe(u))}" target="_blank" rel="noopener">${esc(a)}</a>`) : m);
   return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g, '<i>$1</i>').replace(/\u0001(\d+)\u0001/g, (_, i) => keep[i]); };

@@ -59,7 +59,7 @@ small{display:block;font-size:16px;margin-top:3px}
 <p class="say" id="say" role="status"></p><div class="say" id="step2" hidden></div>
 </main>
 <script type="module">
-import { md, esc, post } from './data-32.js';
+import { md, esc, post } from './data-38.js';
 const $ = i => document.getElementById(i), site = await fetch('./site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ links: [] })), repo = site.repo || '', GH = `https://github.com/${repo}`;
 const F = ['title', 'date', 'body', 'g-name', 'g-genre', 'g-text', 'g-how', 'g-when', 'g-role', 'g-img', 'g-video', 'g-url', 'g-git', 'g-file']; let d = {}; try { d = JSON.parse(localStorage.getItem('desk')) || {}; } catch { }
 const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; for (const f of F) if (d[f]) $(f).value = d[f]; if (!$('date').value) $('date').value = today;
