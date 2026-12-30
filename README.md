@@ -35,4 +35,4 @@ Mọi dữ liệu (chú chó, nhạc, âm thanh, font, thư viện, bài viết,
 
 `python3 -m http.server` rồi mở `http://localhost:8000`.
 - `lovely-garden.mp3`: nhạc nền, "Lovely Garden" của kawaiiwork (file do chủ trang cung cấp)
-- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-45.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`
+- `sfx-25.mp3`: các tiếng ngắn gộp chung, vị trí từng tiếng nằm ở `SPR` trong `yard-45.js`. Tiếng sủa: "Buddy Bark" của InDaHouse20; pháo hoa: rubberduck và soundmary; đồ vật, nút bấm: Kenney, rubberduck, qubodup, troutsneeze, bart, wubitog (đều CC0). Font Fredoka: giấy phép OFL trong `lib`. `lib/fredoka-vi.woff2` là các chữ tiếng Việt Fredoka không có (ă, đ, ơ, ư, dấu hỏi, dấu nặng, chữ hai dấu), ghép từ chính Fredoka bằng `tools/fredoka-vi.py`
